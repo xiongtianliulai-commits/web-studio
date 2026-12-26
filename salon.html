@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LUMIÈREは美しさと心地よさを大切にする美容室のデモサイトです。">
+<title>LUMIÈRE | Hair Salon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #f7f5f0;
+  color: #39342e;
+  font-family: "DM Sans", "Noto Serif JP", sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f5f0;
+}
+
+.logo {
+  font-size: 25px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+nav a:hover {
+  opacity: .55;
+}
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, rgba(30,25,20,.45), rgba(30,25,20,.03)),
+    url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1800")
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.hero p {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 13px 34px;
+  border: 1px solid white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.hero-button:hover {
+  background: white;
+  color: #39342e;
+}
+
+.section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 110px 35px;
+}
+
+.section-heading {
+  margin-bottom: 55px;
+}
+
+.section-heading span {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #a48a6e;
+}
+
+.section-heading h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 35px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.concept {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.concept img {
+  height: 470px;
+}
+
+.concept-text h3 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.concept-text p {
+  font-size: 14px;
+  color: #777067;
+  line-height: 2.3;
+}
+
+.menu {
+  background: #eae5dc;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 70px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #cfc6b9;
+  font-size: 15px;
+}
+
+.menu-item span:last-child {
+  color: #947b60;
+}
+
+.menu-note {
+  font-size: 12px;
+  color: #777067;
+  margin-top: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+}
+
+.gallery img {
+  height: 340px;
+}
+
+.staff {
+  background: #eae5dc;
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+.staff-card img {
+  height: 390px;
+}
+
+.staff-card h3 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.staff-card p {
+  color: #82796f;
+  font-size: 13px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+}
+
+.info img {
+  height: 400px;
+}
+
+.info-list div {
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd5ca;
+  font-size: 14px;
+}
+
+.info-list strong {
+  display: inline-block;
+  width: 110px;
+  font-weight: 500;
+}
+
+.reserve {
+  text-align: center;
+  background: #51473c;
+  color: white;
+  padding: 100px 20px;
+}
+
+.reserve h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+.reserve p {
+  margin-top: 15px;
+  color: #e0d8ce;
+  font-size: 14px;
+}
+
+.reserve a {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 45px;
+  border: 1px solid white;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.reserve a:hover {
+  background: white;
+  color: #51473c;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  background: #39342e;
+  color: #e0d8ce;
+}
+
+@media(max-width: 700px) {
+  header {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 15px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 50px 25px;
+  }
+
+  .section {
+    padding: 75px 22px;
+  }
+
+  .concept,
+  .info {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .concept img {
+    height: 330px;
+  }
+
+  .menu-list,
+  .staff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gallery img {
+    height: 230px;
+  }
+
+  .staff-card img {
+    height: 350px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">LUMIÈRE</a>
+  <nav>
+    <a href="#concept">CONCEPT</a>
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#info">ACCESS</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">HAIR SALON / FUKUSHIMA</div>
+    <h1>日常に、<br>小さな美しさを。</h1>
+    <p>あなたらしさを大切にする、特別なヘアサロン。</p>
+    <a href="#menu" class="hero-button">VIEW MENU</a>
+  </div>
+</section>
+
+<section class="section" id="concept">
+  <div class="section-heading">
+    <span>OUR CONCEPT</span>
+    <h2>美しさを、もっと自然に。</h2>
+  </div>
+
+  <div class="concept">
+    <img
+      src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1000"
+      alt="美容室でヘアスタイリングをする様子"
+    >
+
+    <div class="concept-text">
+      <h3>自分らしい美しさに<br>出会える場所。</h3>
+      <p>
+        LUMIÈREは、一人ひとりの個性と
+        向き合うヘアサロンです。
+        丁寧なカウンセリングを通して、
+        毎日が少し楽しくなるヘアスタイルを
+        ご提案します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section">
+    <div class="section-heading">
+      <span>OUR MENU</span>
+      <h2>メニュー・料金</h2>
+    </div>
+
+    <div class="menu-list">
+      <div class="menu-item">
+        <span>カット</span><span>¥5,500</span>
+      </div>
+      <div class="menu-item">
+        <span>カラー</span><span>¥7,700〜</span>
+      </div>
+      <div class="menu-item">
+        <span>カット + カラー</span><span>¥12,100〜</span>
+      </div>
+      <div class="menu-item">
+        <span>トリートメント</span><span>¥4,400〜</span>
+      </div>
+      <div class="menu-item">
+        <span>パーマ</span><span>¥8,800〜</span>
+      </div>
+      <div class="menu-item">
+        <span>ヘッドスパ</span><span>¥3,300〜</span>
+      </div>
+    </div>
+
+    <p class="menu-note">
+      ※掲載料金はデモ用のサンプルです。実際の店舗料金ではありません。
+    </p>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-heading">
+    <span>STYLE GALLERY</span>
+    <h2>スタイルギャラリー</h2>
+  </div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800" alt="ヘアスタイルのイメージ">
+    <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=800" alt="ヘアスタイルのイメージ">
+    <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=800" alt="ヘアスタイルのイメージ">
+  </div>
+</section>
+
+<section class="staff">
+  <div class="section">
+    <div class="section-heading">
+      <span>OUR STAFF</span>
+      <h2>スタッフ紹介</h2>
+    </div>
+
+    <div class="staff-grid">
+      <div class="staff-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900" alt="スタッフイメージ">
+        <h3>Stylist / Aoi</h3>
+        <p>ナチュラルで柔らかなスタイルが得意です。</p>
+      </div>
+
+      <div class="staff-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900" alt="スタッフイメージ">
+        <h3>Stylist / Ren</h3>
+        <p>一人ひとりに似合うスタイルをご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="info">
+  <div class="section-heading">
+    <span>INFORMATION</span>
+    <h2>店舗情報</h2>
+  </div>
+
+  <div class="info">
+    <img
+      src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000"
+      alt="美容室の店内イメージ"
+    >
+
+    <div class="info-list">
+      <div><strong>店舗名</strong> LUMIÈRE（デモ店舗）</div>
+      <div><strong>所在地</strong> 福島県（架空の店舗）</div>
+      <div><strong>営業時間</strong> 10:00〜19:00（サンプル）</div>
+      <div><strong>定休日</strong> 毎週火曜日（サンプル）</div>
+      <div><strong>電話番号</strong> 掲載なし</div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve">
+  <h2>あなたらしいスタイルを。</h2>
+  <p>ご予約については現在準備中です。</p>
+  <a href="#info">SALON INFORMATION</a>
+</section>
+
+</main>
+
+<footer>
+  LUMIÈRE / HAIR SALON DEMO
+  <p>© 2026 LUMIÈRE. Portfolio Demo.</p>
+</footer>
+
+</body>
+</html>
