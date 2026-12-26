@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mellow Coffee。日常に小さな贅沢を届けるカフェ。">
+<title>Mellow Coffee | A Moment of Calm</title>
+
+<style>
+:root {
+  --bg: #f8f6f1;
+  --dark: #302b25;
+  --brown: #927354;
+  --light: #eae3d8;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.8;
+}
+
+a { color: inherit; }
+
+header {
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+nav a:hover { color: var(--brown); }
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(25,20,15,.65), rgba(25,20,15,.05)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800")
+    center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero small {
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: normal;
+  line-height: 1.35;
+  margin: 25px 0;
+}
+
+.hero p { letter-spacing: 3px; }
+
+.hero-link {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 13px 35px;
+  border: 1px solid white;
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.hero-link:hover {
+  background: white;
+  color: var(--dark);
+}
+
+.section { padding: 110px 8%; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading span {
+  color: var(--brown);
+  font-family: Georgia, serif;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 43px;
+  margin-top: 5px;
+}
+
+.about {
+  max-width: 760px;
+  text-align: center;
+  margin: auto;
+}
+
+.about h3 {
+  font-size: 22px;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.about p {
+  color: #777066;
+  font-size: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.menu-card {
+  background: white;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #00000012;
+}
+
+.menu-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-info { padding: 22px; }
+
+.menu-info h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.menu-info p {
+  color: #777066;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.price {
+  color: var(--brown);
+  font-family: Georgia, serif;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.info-section { background: var(--light); }
+
+.info-content {
+  max-width: 680px;
+  margin: auto;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  padding: 20px 0;
+  border-bottom: 1px solid #d3c9bb;
+  font-size: 14px;
+}
+
+.info-row strong { color: var(--brown); }
+
+.contact-form {
+  max-width: 620px;
+  margin: auto;
+}
+
+.contact-form label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd5ca;
+  background: white;
+  font: inherit;
+  border-radius: 2px;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  background: var(--dark);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.contact-form button:hover { background: var(--brown); }
+
+#formResult {
+  margin-top: 15px;
+  text-align: center;
+  color: #56805b;
+}
+
+footer {
+  padding: 55px 20px;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+
+footer p {
+  color: #c5bbae;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  header {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a { font-size: 11px; }
+
+  .hero {
+    min-height: 540px;
+    padding: 8%;
+  }
+
+  .section { padding: 75px 6%; }
+
+  .section-heading h2 { font-size: 35px; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+
+  .menu-card img { height: 240px; }
+
+  .gallery { grid-template-columns: 1fr; }
+
+  .gallery img { height: 250px; }
+
+  .info-row { grid-template-columns: 100px 1fr; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Mellow Coffee.</div>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#info">ACCESS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <small>WELCOME TO MELLOW COFFEE</small>
+    <h1>A Moment<br>of Calm.</h1>
+    <p>心ほどける、コーヒーの時間。</p>
+    <a class="hero-link" href="#menu">DISCOVER OUR MENU</a>
+  </div>
+</section>
+
+<section class="section reveal" id="about">
+  <div class="section-heading">
+    <span>OUR CONCEPT</span>
+    <h2>About Us</h2>
+  </div>
+  <div class="about">
+    <h3>何気ない一日を、少し特別に。</h3>
+    <p>
+      Mellow Coffeeは、丁寧に淹れたコーヒーと
+      心地よい空間を楽しめる小さなカフェです。
+      忙しい毎日の中で、ほっと一息つける時間を
+      お届けします。
+    </p>
+  </div>
+</section>
+
+<section class="section reveal" id="menu">
+  <div class="section-heading">
+    <span>OUR MENU</span>
+    <h2>Menu</h2>
+  </div>
+
+  <div class="menu-grid">
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800" alt="カフェラテ">
+      <div class="menu-info">
+        <h3>Cafe Latte</h3>
+        <p>まろやかなミルクとエスプレッソ。</p>
+        <div class="price">¥580</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" alt="コーヒー">
+      <div class="menu-info">
+        <h3>Drip Coffee</h3>
+        <p>香り豊かなこだわりの一杯。</p>
+        <div class="price">¥480</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=800" alt="フレンチトースト">
+      <div class="menu-info">
+        <h3>French Toast</h3>
+        <p>外は香ばしく、中はふんわり。</p>
+        <div class="price">¥750</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="gallery">
+  <div class="section-heading">
+    <span>OUR SPACE</span>
+    <h2>Gallery</h2>
+  </div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900" alt="カフェのコーヒー">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="カフェの店内">
+  </div>
+</section>
+
+<section class="section info-section reveal" id="info">
+  <div class="section-heading">
+    <span>INFORMATION</span>
+    <h2>Shop Information</h2>
+  </div>
+
+  <div class="info-content">
+    <div class="info-row">
+      <strong>SHOP</strong><p>Mellow Coffee</p>
+    </div>
+    <div class="info-row">
+      <strong>ADDRESS</strong><p>東京都渋谷区〇〇 1-2-3（架空）</p>
+    </div>
+    <div class="info-row">
+      <strong>OPEN</strong><p>10:00 - 19:00</p>
+    </div>
+    <div class="info-row">
+      <strong>CLOSED</strong><p>毎週水曜日</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="contact">
+  <div class="section-heading">
+    <span>CONTACT</span>
+    <h2>Contact Us</h2>
+  </div>
+
+  <form class="contact-form" id="contactForm">
+    <label for="contactName">お名前</label>
+    <input id="contactName" type="text" required maxlength="80" placeholder="お名前">
+
+    <label for="contactEmail">メールアドレス</label>
+    <input id="contactEmail" type="email" required maxlength="254" placeholder="example@email.com">
+
+    <label for="contactMessage">お問い合わせ内容</label>
+    <textarea id="contactMessage" required maxlength="2000" placeholder="お問い合わせ内容をご入力ください"></textarea>
+
+    <button type="submit">送信する</button>
+    <p id="formResult" aria-live="polite"></p>
+    <p style="font-size:11px;color:#888;margin-top:12px;">
+      ※このフォームはデモ用です。実際のメール送信は行われません。
+    </p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="logo">Mellow Coffee.</div>
+  <p>© 2026 Mellow Coffee. Portfolio Demo.</p>
+</footer>
+
+<script>
+const form = document.getElementById("contactForm");
+const result = document.getElementById("formResult");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const name = document.getElementById("contactName").value.trim();
+
+  result.textContent =
+    name + " 様、デモフォームの動作確認が完了しました。";
+
+  form.reset();
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
