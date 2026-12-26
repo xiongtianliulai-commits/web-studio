@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="美容室のホームページ提案用デザインサンプルです。">
+<title>NAIMa | Salon Website Concept</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap');
+
+:root {
+  --ink:#282722;
+  --muted:#77746d;
+  --cream:#f6f3ed;
+  --brown:#766b5d;
+  --line:#e5dfd5;
+  --white:#fffefa;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--white);
+  font-family:'Noto Sans JP',sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,254,250,.96);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-family:'Noto Serif JP',serif;
+  font-size:25px;
+  letter-spacing:5px;
+}
+
+nav {
+  display:flex;
+  gap:27px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+nav a:hover { color:var(--brown); }
+
+.hero {
+  min-height:690px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--cream);
+}
+
+.hero-copy {
+  padding:100px 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.eyebrow {
+  color:var(--brown);
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.hero h1 {
+  margin:30px 0;
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(38px,5vw,65px);
+  line-height:1.65;
+  font-weight:400;
+  letter-spacing:5px;
+}
+
+.hero-copy p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.5;
+}
+
+.hero-image {
+  width:100%;
+  height:690px;
+  object-fit:cover;
+}
+
+.button {
+  display:inline-block;
+  width:fit-content;
+  margin-top:30px;
+  padding:16px 35px;
+  border:1px solid var(--brown);
+  color:var(--brown);
+  font-size:11px;
+  letter-spacing:2px;
+  transition:.2s;
+}
+
+.button:hover {
+  background:var(--brown);
+  color:white;
+}
+
+.section {
+  padding:110px 10%;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:55px;
+}
+
+.section-heading span {
+  color:var(--brown);
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.section-heading h2 {
+  margin:16px 0;
+  font-family:'Noto Serif JP',serif;
+  font-size:34px;
+  font-weight:400;
+  letter-spacing:4px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+.concept {
+  max-width:740px;
+  margin:auto;
+  text-align:center;
+}
+
+.concept p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.8;
+}
+
+.concept-highlight {
+  margin-top:35px;
+  font-family:'Noto Serif JP',serif;
+  font-size:22px;
+  letter-spacing:3px;
+}
+
+.style-section { background:var(--cream); }
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.gallery img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+
+.gallery-caption {
+  margin-top:13px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.gallery-caption small {
+  display:block;
+  margin-top:7px;
+  color:var(--muted);
+}
+
+.menu-list {
+  max-width:750px;
+  margin:auto;
+}
+
+.menu-row {
+  padding:25px 5px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.menu-row h3 {
+  margin:0;
+  font-family:'Noto Serif JP',serif;
+  font-size:16px;
+  font-weight:400;
+}
+
+.menu-row p {
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.menu-price {
+  white-space:nowrap;
+  font-size:14px;
+}
+
+.menu-note {
+  margin-top:25px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+  text-align:center;
+}
+
+.access {
+  background:var(--cream);
+}
+
+.access-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.access-image {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+}
+
+.access-info h3 {
+  font-family:'Noto Serif JP',serif;
+  font-size:25px;
+  font-weight:400;
+  letter-spacing:3px;
+}
+
+.access-info p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.4;
+}
+
+.reserve {
+  padding:100px 20px;
+  text-align:center;
+  background:#756b5d;
+  color:white;
+}
+
+.reserve h2 {
+  font-family:'Noto Serif JP',serif;
+  font-size:32px;
+  font-weight:400;
+  letter-spacing:4px;
+}
+
+.reserve p {
+  font-size:12px;
+  line-height:2;
+  color:#eee8df;
+}
+
+.reserve .button {
+  border-color:white;
+  color:white;
+}
+
+.reserve .button:hover {
+  background:white;
+  color:#756b5d;
+}
+
+.demo-note {
+  margin:25px auto 0;
+  max-width:700px;
+  color:#eee8df;
+  font-size:10px;
+  line-height:1.9;
+}
+
+footer {
+  padding:30px;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.demo-banner {
+  padding:10px 15px;
+  text-align:center;
+  background:#eee6d9;
+  color:#635747;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+@media(max-width:750px) {
+  header {
+    height:auto;
+    min-height:70px;
+    padding:15px 5%;
+    flex-direction:column;
+    gap:13px;
+  }
+
+  nav {
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:13px;
+    font-size:10px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+  }
+
+  .hero-copy {
+    padding:75px 8%;
+  }
+
+  .hero-image {
+    height:430px;
+  }
+
+  .section { padding:80px 7%; }
+
+  .section-heading h2 { font-size:28px; }
+
+  .gallery {
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+
+  .gallery img { aspect-ratio:3/4; }
+
+  .access-grid {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .access-image { height:280px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="demo-banner">
+  WEBSITE DESIGN CONCEPT — 自主制作の提案用デモサイトです
+</div>
+
+<header>
+  <a class="logo" href="#">NAIMa</a>
+
+  <nav>
+    <a href="#concept">CONCEPT</a>
+    <a href="#style">STYLE</a>
+    <a href="#menu">MENU</a>
+    <a href="#access">ACCESS</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SALON WEBSITE CONCEPT</span>
+
+    <h1>
+      自分らしさを、<br>
+      美しく。
+    </h1>
+
+    <p>
+      髪と向き合う、穏やかなひととき。<br>
+      あなたらしいスタイルを大切にする<br>
+      サロンをイメージしたデザインです。
+    </p>
+
+    <a class="button" href="#concept">DISCOVER MORE →</a>
+  </div>
+
+  <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=85"
+    alt="美容室のイメージ"
+  >
+</section>
+
+<section class="section" id="concept">
+  <div class="section-heading">
+    <span>01 — CONCEPT</span>
+    <h2>サロンコンセプト</h2>
+    <p>ABOUT OUR SALON</p>
+  </div>
+
+  <div class="concept">
+    <p>
+      毎日の暮らしの中に、少しだけ特別な時間を。<br>
+      一人ひとりの髪質やライフスタイルに寄り添い、<br>
+      自分らしく過ごせるヘアスタイルを提案する。<br>
+      そんな美容室をイメージしてデザインしました。
+    </p>
+
+    <div class="concept-highlight">
+      Beauty in your everyday life.
+    </div>
+  </div>
+</section>
+
+<section class="section style-section" id="style">
+  <div class="section-heading">
+    <span>02 — HAIR STYLE</span>
+    <h2>ヘアスタイル</h2>
+    <p>STYLE COLLECTION</p>
+  </div>
+
+  <div class="gallery">
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85"
+        alt="ヘアスタイルイメージ1"
+      >
+      <div class="gallery-caption">
+        NATURAL STYLE
+        <small>自然体で楽しむスタイル</small>
+      </div>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=85"
+        alt="ヘアスタイルイメージ2"
+      >
+      <div class="gallery-caption">
+        SOFT STYLE
+        <small>柔らかい印象のスタイル</small>
+      </div>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
+        alt="ヘアスタイルイメージ3"
+      >
+      <div class="gallery-caption">
+        SIMPLE STYLE
+        <small>シンプルで上品なスタイル</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="section-heading">
+    <span>03 — MENU</span>
+    <h2>メニュー</h2>
+    <p>MENU & PRICE</p>
+  </div>
+
+  <div class="menu-list">
+    <div class="menu-row">
+      <div>
+        <h3>カット</h3>
+        <p>お客様に合わせたヘアスタイル</p>
+      </div>
+      <div class="menu-price">¥5,000〜</div>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <h3>カラー</h3>
+        <p>自然な色味からデザインカラーまで</p>
+      </div>
+      <div class="menu-price">¥7,000〜</div>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <h3>トリートメント</h3>
+        <p>髪の状態に合わせたケア</p>
+      </div>
+      <div class="menu-price">¥3,000〜</div>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <h3>カット＋カラー</h3>
+        <p>スタイルとカラーをまとめてご提案</p>
+      </div>
+      <div class="menu-price">¥10,000〜</div>
+    </div>
+  </div>
+
+  <p class="menu-note">
+    ※こちらのメニュー名・料金はデザイン確認用の架空データです。<br>
+    実際の店舗のメニュー・料金ではありません。
+  </p>
+</section>
+
+<section class="section access" id="access">
+  <div class="section-heading">
+    <span>04 — ACCESS</span>
+    <h2>アクセス</h2>
+    <p>INFORMATION</p>
+  </div>
+
+  <div class="access-grid">
+    <img
+      class="access-image"
+      src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1000&q=85"
+      alt="サロン内装イメージ"
+    >
+
+    <div class="access-info">
+      <h3>NAIMa</h3>
+      <p>
+        こちらは提案用のデザインサンプルです。<br>
+        実際の店舗情報・営業時間・住所は<br>
+        掲載していません。
+      </p>
+      <p>
+        ACCESS<br>
+        実際の住所・アクセス情報は<br>
+        店舗確認後に掲載する想定です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="reserve">
+  <span class="eyebrow">RESERVATION</span>
+  <h2>ご予約・お問い合わせ</h2>
+
+  <p>
+    ご予約への導線をまとめたデザイン例です。<br>
+    実際の予約先は店舗の確認後に設定します。
+  </p>
+
+  <a class="button" href="#access">店舗情報を見る →</a>
+
+  <p class="demo-note">
+    このページは自主制作の提案用デモです。実際の店舗が制作・承認した公式サイトではありません。
+    写真・文章・料金などはサンプルです。
+  </p>
+</section>
+
+</main>
+
+<footer>
+  NAIMa WEBSITE CONCEPT / PORTFOLIO DEMO
+</footer>
+
+</body>
+</html>
