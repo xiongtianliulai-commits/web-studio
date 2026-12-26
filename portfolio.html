@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WEB STUDIO | Web Design Portfolio</title>
-<meta name="description" content="シンプルで見やすく、使いやすいホームページを制作するWEB STUDIOのポートフォリオです。">
+<meta name="description" content="お店や企業の魅力を伝えるホームページ制作ポートフォリオです。">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
@@ -16,53 +17,79 @@
   --green: #526b58;
   --line: #e5e7df;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
 body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
   font-family: 'DM Sans','Noto Sans JP',sans-serif;
 }
+
 a { color: inherit; text-decoration: none; }
+
 header {
-  height: 76px;
-  padding: 0 7%;
+  min-height: 76px;
+  padding: 15px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(247,247,242,.94);
+  background: rgba(247,247,242,.96);
 }
-.logo { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
-nav { display: flex; gap: 30px; font-size: 13px; }
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  font-size: 13px;
+}
+
 nav a:hover { color: var(--green); }
+
 .hero {
   min-height: 590px;
-  padding: 110px 10% 100px;
+  padding: 110px 10%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   background: linear-gradient(120deg,#e9eee5,#f7f7f2 70%);
 }
+
 .eyebrow {
   color: var(--green);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
 }
+
 .hero h1 {
   margin: 25px 0;
   font-size: clamp(42px,7vw,82px);
   line-height: 1.16;
   letter-spacing: -3px;
 }
+
 .hero p {
   max-width: 560px;
   color: var(--muted);
   line-height: 2.1;
   font-size: 15px;
 }
+
 .hero-link {
   margin-top: 25px;
   display: inline-flex;
@@ -71,116 +98,254 @@ nav a:hover { color: var(--green); }
   font-size: 13px;
   font-weight: 700;
 }
+
 .section { padding: 105px 10%; }
+
 .section-label {
   color: var(--green);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
+
 .section h2 {
   margin: 12px 0 18px;
   font-size: 36px;
   letter-spacing: 1px;
 }
+
 .intro {
   max-width: 650px;
   color: var(--muted);
   line-height: 2;
   font-size: 14px;
 }
+
 .works {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 32px;
   margin-top: 48px;
 }
+
 .work-card {
   overflow: hidden;
   background: white;
   border: 1px solid var(--line);
   transition: transform .25s, box-shadow .25s;
 }
+
 .work-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 35px rgba(0,0,0,.07);
 }
+
 .work-image {
   width: 100%;
   height: 270px;
   object-fit: cover;
   display: block;
 }
+
 .work-content { padding: 28px; }
+
 .work-number {
   color: var(--green);
   font-size: 11px;
   letter-spacing: 2px;
 }
-.work-content h3 { margin: 12px 0; font-size: 23px; }
+
+.work-content h3 {
+  margin: 12px 0;
+  font-size: 23px;
+}
+
 .work-content p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.9;
 }
+
 .work-button {
   display: inline-block;
   margin-top: 15px;
-  padding: 12px 20px;
+  padding: 13px 22px;
   background: var(--green);
   color: white;
   font-size: 12px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   transition: opacity .2s;
 }
+
 .work-button:hover { opacity: .8; }
+
 .about { background: #e9eee5; }
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  gap: 25px;
   margin-top: 35px;
 }
+
 .about-item {
   padding: 28px;
   background: rgba(255,255,255,.65);
 }
+
 .about-item h3 { font-size: 18px; }
+
 .about-item p {
   color: var(--muted);
   font-size: 13px;
   line-height: 2;
 }
+
 .contact {
-  text-align: center;
   padding-top: 110px;
   padding-bottom: 110px;
 }
-.contact p {
+
+.contact-intro {
   color: var(--muted);
   line-height: 2;
   font-size: 14px;
 }
+
+.contact-form {
+  max-width: 650px;
+  margin: 40px auto 0;
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.form-group { margin-bottom: 24px; }
+
+.contact-form label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.required {
+  margin-left: 8px;
+  color: #a34d42;
+  font-size: 11px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fafaf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  border-radius: 0;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 5px;
+}
+
+.form-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.form-result {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #e9eee5;
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.form-result.show { display: block; }
+
 footer {
   padding: 30px 7%;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
+  gap: 15px;
   color: var(--muted);
   font-size: 11px;
 }
+
 @media(max-width:700px) {
-  header { padding: 0 5%; height: 68px; }
-  nav { gap: 14px; font-size: 11px; }
-  .hero { min-height: 500px; padding: 80px 7%; }
-  .hero h1 { letter-spacing: -2px; }
+  header {
+    padding: 18px 5%;
+    min-height: 68px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 18px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 80px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+    font-size: clamp(39px,10vw,58px);
+  }
+
+  .hero p { font-size: 14px; }
+
   .section { padding: 75px 7%; }
+
   .section h2 { font-size: 29px; }
+
   .works,.about-grid { grid-template-columns: 1fr; }
+
   .work-image { height: 230px; }
-  footer { gap: 15px; flex-wrap: wrap; }
+
+  .contact-form { padding: 23px 18px; }
+
+  footer {
+    flex-direction: column;
+    padding: 25px 7%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -188,11 +353,13 @@ footer {
   <nav>
     <a href="#about">ABOUT</a>
     <a href="#works">WORKS</a>
+    <a href="#services">SERVICE</a>
     <a href="#contact">CONTACT</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero">
   <span class="eyebrow">WEB DESIGN PORTFOLIO</span>
   <h1>Make your<br>business visible.</h1>
@@ -207,7 +374,7 @@ footer {
   <span class="section-label">01 — ABOUT</span>
   <h2>想いを、伝わるデザインに。</h2>
   <p class="intro">
-    WEB STUDIOは、お店やサービスの魅力を伝えるホームページ制作をテーマにしたポートフォリオです。
+    WEB STUDIOは、お店や企業の魅力を伝えるホームページ制作をテーマにしたポートフォリオです。
     デザインだけでなく、スマートフォンでの見やすさや使いやすさも大切にしています。
   </p>
 </section>
@@ -217,10 +384,11 @@ footer {
   <h2>制作サンプル</h2>
   <p class="intro">
     さまざまな業種を想定して制作したデモサイトです。
-    画像や店舗情報はサンプル用の内容です。
+    画像や店舗・企業情報はサンプル用の内容です。
   </p>
 
   <div class="works">
+
     <article class="work-card">
       <img class="work-image"
         src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
@@ -250,6 +418,22 @@ footer {
         <a class="work-button" href="salon.html">サイトを見る →</a>
       </div>
     </article>
+
+    <article class="work-card">
+      <img class="work-image"
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+        alt="モダンなオフィス">
+      <div class="work-content">
+        <span class="work-number">WORK 03 / IT COMPANY</span>
+        <h3>NEXUS TECH</h3>
+        <p>
+          IT企業をイメージしたコーポレートサイト。
+          事業内容や企業の強みを整理し、信頼感のあるデザインにしました。
+        </p>
+        <a class="work-button" href="company.html">サイトを見る →</a>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -271,17 +455,67 @@ footer {
 <section class="section contact" id="contact">
   <span class="section-label">04 — CONTACT</span>
   <h2>CONTACT</h2>
-  <p>
-    こちらは制作実績を紹介するためのデモページです。<br>
-    お問い合わせ機能はまだ実装されていません。
+  <p class="contact-intro">
+    ホームページ制作についてのご相談を想定したデモフォームです。<br>
+    下のフォームから入力内容を確認できます。
   </p>
+
+  <form class="contact-form" id="contact-form">
+    <div class="form-group">
+      <label for="name">お名前 <span class="required">必須</span></label>
+      <input type="text" id="name" name="name"
+        placeholder="お名前を入力してください" required maxlength="80">
+    </div>
+
+    <div class="form-group">
+      <label for="email">メールアドレス <span class="required">必須</span></label>
+      <input type="email" id="email" name="email"
+        placeholder="example@email.com" required maxlength="254">
+    </div>
+
+    <div class="form-group">
+      <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
+      <textarea id="message" name="message"
+        placeholder="ご相談内容を入力してください" required maxlength="3000"></textarea>
+    </div>
+
+    <button class="work-button" type="submit">入力内容を確認する →</button>
+
+    <p class="form-note">
+      ※このフォームはポートフォリオ用のデモです。入力内容は送信・保存されず、実際のメールも届きません。
+      個人情報や本当の連絡先は入力しないでください。
+    </p>
+
+    <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
+  </form>
 </section>
+
 </main>
 
 <footer>
   <span>© 2026 WEB STUDIO.</span>
   <span>PORTFOLIO DEMO</span>
 </footer>
+
+<script>
+const contactForm = document.getElementById('contact-form');
+const formResult = document.getElementById('form-result');
+
+contactForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  if (!contactForm.reportValidity()) {
+    return;
+  }
+
+  const name = document.getElementById('name').value.trim();
+
+  formResult.textContent =
+    name + ' 様、入力内容の確認が完了しました！これはデモフォームです。実際のメール送信は行われていません。';
+
+  formResult.classList.add('show');
+});
+</script>
 
 </body>
 </html>
