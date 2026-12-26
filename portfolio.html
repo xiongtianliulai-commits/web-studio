@@ -2,383 +2,286 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="お店や個人事業向けのホームページ制作サービス。見やすく使いやすいWebサイトを制作します。">
-  <title>Web Studio | ホームページ制作</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEB STUDIO | Web Design Portfolio</title>
+<meta name="description" content="シンプルで見やすく、使いやすいホームページを制作するWEB STUDIOのポートフォリオです。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Noto Sans JP", sans-serif;
-      color: #292c30;
-      background: #f8f9fb;
-      line-height: 1.8;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .header {
-      height: 76px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      border-bottom: 1px solid #eee;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-      font-size: 14px;
-    }
-
-    .hero {
-      padding: 115px 8% 125px;
-      background: #202c3a;
-      color: white;
-    }
-
-    .hero-inner {
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: #a9c8e9;
-      font-size: 13px;
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 64px);
-      line-height: 1.4;
-      margin: 25px 0;
-    }
-
-    .hero p {
-      color: #d4dce5;
-      max-width: 580px;
-      font-size: 16px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 32px;
-      padding: 14px 30px;
-      background: #d8e8f7;
-      color: #202c3a;
-      border-radius: 5px;
-      font-weight: bold;
-      transition: 0.2s;
-    }
-
-    .button:hover {
-      background: white;
-      transform: translateY(-3px);
-    }
-
-    .section {
-      max-width: 1050px;
-      margin: auto;
-      padding: 90px 25px;
-    }
-
-    .section-title {
-      margin-bottom: 38px;
-    }
-
-    .section-title span {
-      color: #6388ad;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .section-title h2 {
-      font-size: 32px;
-      margin-top: 8px;
-    }
-
-    .about-text {
-      max-width: 720px;
-      color: #606a75;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .service-card {
-      padding: 30px;
-      background: white;
-      border: 1px solid #e8ebef;
-      border-radius: 8px;
-    }
-
-    .service-card h3 {
-      margin-bottom: 12px;
-      font-size: 19px;
-    }
-
-    .service-card p {
-      font-size: 14px;
-      color: #68717b;
-    }
-
-    .works {
-      background: #eef2f6;
-    }
-
-    .work-card {
-      max-width: 720px;
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #e5e9ed;
-    }
-
-    .work-image {
-      width: 100%;
-      height: 270px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .work-content {
-      padding: 28px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #eaf1f8;
-      color: #45698d;
-      padding: 5px 12px;
-      font-size: 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-    }
-
-    .work-content h3 {
-      font-size: 23px;
-      margin-bottom: 10px;
-    }
-
-    .work-content p {
-      color: #68717b;
-      font-size: 14px;
-    }
-
-    .work-link {
-      display: inline-block;
-      margin-top: 20px;
-      color: #426d99;
-      font-weight: bold;
-      border-bottom: 1px solid #426d99;
-    }
-
-    .contact {
-      text-align: center;
-      background: #202c3a;
-      color: white;
-      padding: 85px 20px;
-    }
-
-    .contact p {
-      color: #d4dce5;
-      margin-top: 15px;
-    }
-
-    footer {
-      background: #17212c;
-      color: #aab4bf;
-      text-align: center;
-      padding: 25px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 700px) {
-      .header {
-        height: auto;
-        padding: 20px;
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      nav {
-        gap: 16px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 80px 25px;
-      }
-
-      .services {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 65px 20px;
-      }
-
-      .work-image {
-        height: 200px;
-      }
-    }
-  </style>
+:root {
+  --ink: #20251f;
+  --muted: #737970;
+  --paper: #f7f7f2;
+  --green: #526b58;
+  --line: #e5e7df;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'DM Sans','Noto Sans JP',sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247,247,242,.94);
+}
+.logo { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+nav { display: flex; gap: 30px; font-size: 13px; }
+nav a:hover { color: var(--green); }
+.hero {
+  min-height: 590px;
+  padding: 110px 10% 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(120deg,#e9eee5,#f7f7f2 70%);
+}
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.hero h1 {
+  margin: 25px 0;
+  font-size: clamp(42px,7vw,82px);
+  line-height: 1.16;
+  letter-spacing: -3px;
+}
+.hero p {
+  max-width: 560px;
+  color: var(--muted);
+  line-height: 2.1;
+  font-size: 15px;
+}
+.hero-link {
+  margin-top: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.section { padding: 105px 10%; }
+.section-label {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.section h2 {
+  margin: 12px 0 18px;
+  font-size: 36px;
+  letter-spacing: 1px;
+}
+.intro {
+  max-width: 650px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.work-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  transition: transform .25s, box-shadow .25s;
+}
+.work-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.07);
+}
+.work-image {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+.work-content { padding: 28px; }
+.work-number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.work-content h3 { margin: 12px 0; font-size: 23px; }
+.work-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.work-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: var(--green);
+  color: white;
+  font-size: 12px;
+  transition: opacity .2s;
+}
+.work-button:hover { opacity: .8; }
+.about { background: #e9eee5; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-top: 35px;
+}
+.about-item {
+  padding: 28px;
+  background: rgba(255,255,255,.65);
+}
+.about-item h3 { font-size: 18px; }
+.about-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+.contact {
+  text-align: center;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+.contact p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+footer {
+  padding: 30px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media(max-width:700px) {
+  header { padding: 0 5%; height: 68px; }
+  nav { gap: 14px; font-size: 11px; }
+  .hero { min-height: 500px; padding: 80px 7%; }
+  .hero h1 { letter-spacing: -2px; }
+  .section { padding: 75px 7%; }
+  .section h2 { font-size: 29px; }
+  .works,.about-grid { grid-template-columns: 1fr; }
+  .work-image { height: 230px; }
+  footer { gap: 15px; flex-wrap: wrap; }
+}
+</style>
 </head>
-
 <body>
 
-  <header class="header">
-    <a href="#" class="logo">WEB STUDIO</a>
+<header>
+  <a class="logo" href="#">WEB STUDIO.</a>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#works">WORKS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#about">ABOUT</a>
-      <a href="#service">SERVICE</a>
-      <a href="#works">WORKS</a>
-    </nav>
-  </header>
+<main>
+<section class="hero">
+  <span class="eyebrow">WEB DESIGN PORTFOLIO</span>
+  <h1>Make your<br>business visible.</h1>
+  <p>
+    お店やサービスの魅力を、ホームページという形に。<br>
+    見やすく、わかりやすく、訪れた人に伝わるWebサイトを目指しています。
+  </p>
+  <a class="hero-link" href="#works">VIEW OUR WORKS <span>→</span></a>
+</section>
 
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="eyebrow">WEB DESIGN & DEVELOPMENT</div>
+<section class="section" id="about">
+  <span class="section-label">01 — ABOUT</span>
+  <h2>想いを、伝わるデザインに。</h2>
+  <p class="intro">
+    WEB STUDIOは、お店やサービスの魅力を伝えるホームページ制作をテーマにしたポートフォリオです。
+    デザインだけでなく、スマートフォンでの見やすさや使いやすさも大切にしています。
+  </p>
+</section>
 
-        <h1>
-          あなたのビジネスに、<br>
-          伝わるホームページを。
-        </h1>
+<section class="section" id="works">
+  <span class="section-label">02 — WORKS</span>
+  <h2>制作サンプル</h2>
+  <p class="intro">
+    さまざまな業種を想定して制作したデモサイトです。
+    画像や店舗情報はサンプル用の内容です。
+  </p>
 
+  <div class="works">
+    <article class="work-card">
+      <img class="work-image"
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+        alt="カフェのコーヒー">
+      <div class="work-content">
+        <span class="work-number">WORK 01 / CAFE</span>
+        <h3>Mellow Coffee</h3>
         <p>
-          お店や個人事業の魅力を伝えるホームページを制作します。
-          見やすさと使いやすさを大切に、一つひとつ丁寧に形にします。
+          落ち着いた時間を過ごせるカフェをイメージしたWebサイト。
+          メニューや店舗情報を見やすくまとめました。
         </p>
-
-        <a href="#works" class="button">制作サンプルを見る →</a>
+        <a class="work-button" href="index.html">サイトを見る →</a>
       </div>
-    </section>
+    </article>
 
-    <section class="section" id="about">
-      <div class="section-title">
-        <span>ABOUT</span>
-        <h2>Webサイト制作について</h2>
+    <article class="work-card">
+      <img class="work-image"
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+        alt="美容室の店内">
+      <div class="work-content">
+        <span class="work-number">WORK 02 / BEAUTY SALON</span>
+        <h3>LUMIÈRE</h3>
+        <p>
+          上品で落ち着いた美容室をイメージしたWebサイト。
+          メニューやスタッフ、店舗情報を紹介しています。
+        </p>
+        <a class="work-button" href="salon.html">サイトを見る →</a>
       </div>
+    </article>
+  </div>
+</section>
 
-      <p class="about-text">
-        Webサイトは、お店やサービスの魅力を伝える大切な場所です。
-        初めて訪れた人にも内容が伝わるように、
-        シンプルで見やすいデザインを心がけています。
-        ご希望に合わせたホームページ制作を目指します。
-      </p>
-    </section>
+<section class="section about" id="services">
+  <span class="section-label">03 — SERVICES</span>
+  <h2>大切にしていること</h2>
+  <div class="about-grid">
+    <div class="about-item">
+      <h3>01. 見やすさ</h3>
+      <p>必要な情報を整理して、初めて訪れた人にも伝わりやすいページを目指します。</p>
+    </div>
+    <div class="about-item">
+      <h3>02. 使いやすさ</h3>
+      <p>スマートフォンやパソコンなど、さまざまな画面で見やすいデザインを意識します。</p>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="service">
-      <div class="section-title">
-        <span>SERVICE</span>
-        <h2>制作できるもの</h2>
-      </div>
+<section class="section contact" id="contact">
+  <span class="section-label">04 — CONTACT</span>
+  <h2>CONTACT</h2>
+  <p>
+    こちらは制作実績を紹介するためのデモページです。<br>
+    お問い合わせ機能はまだ実装されていません。
+  </p>
+</section>
+</main>
 
-      <div class="services">
-        <div class="service-card">
-          <h3>ホームページ制作</h3>
-          <p>
-            お店や会社、個人事業向けの
-            ホームページを制作します。
-          </p>
-        </div>
-
-        <div class="service-card">
-          <h3>スマホ対応</h3>
-          <p>
-            パソコンだけでなく、
-            スマートフォンでも見やすい
-            ページを目指します。
-          </p>
-        </div>
-
-        <div class="service-card">
-          <h3>デザイン調整</h3>
-          <p>
-            色や文字、レイアウトなどを
-            ご希望に合わせて調整します。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="works">
-      <div class="section" id="works">
-        <div class="section-title">
-          <span>WORKS</span>
-          <h2>制作サンプル</h2>
-        </div>
-
-        <article class="work-card">
-          <img
-            class="work-image"
-            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200"
-            alt="カフェのコーヒー"
-          >
-
-          <div class="work-content">
-            <span class="tag">CAFE WEBSITE / DEMO</span>
-
-            <h3>Mellow Coffee</h3>
-
-            <p>
-              架空のカフェを想定して制作した
-              ホームページのデモ作品です。
-              メニュー、店舗情報、写真、
-              お問い合わせフォームを掲載しています。
-            </p>
-
-            <a class="work-link" href="index.html" target="_blank">
-              サンプルサイトを見る →
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact">
-      <div class="section-title">
-        <span>CONTACT</span>
-        <h2>お問い合わせ</h2>
-      </div>
-
-      <p>
-        お問い合わせ窓口は現在準備中です。
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 WEB STUDIO. Portfolio Demo.
-  </footer>
+<footer>
+  <span>© 2026 WEB STUDIO.</span>
+  <span>PORTFOLIO DEMO</span>
+</footer>
 
 </body>
 </html>
