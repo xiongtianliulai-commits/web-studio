@@ -69,7 +69,7 @@ nav a:hover { color: var(--green); }
   background: linear-gradient(120deg,#e9eee5,#f7f7f2 70%);
 }
 
-.eyebrow {
+.eyebrow,.section-label {
   color: var(--green);
   font-size: 12px;
   font-weight: 700;
@@ -101,13 +101,6 @@ nav a:hover { color: var(--green); }
 
 .section { padding: 105px 10%; }
 
-.section-label {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
 .section h2 {
   margin: 12px 0 18px;
   font-size: 36px;
@@ -132,7 +125,7 @@ nav a:hover { color: var(--green); }
   overflow: hidden;
   background: white;
   border: 1px solid var(--line);
-  transition: transform .25s, box-shadow .25s;
+  transition: transform .25s,box-shadow .25s;
 }
 
 .work-card:hover {
@@ -274,18 +267,57 @@ nav a:hover { color: var(--green); }
   line-height: 1.8;
 }
 
-.form-result {
+.confirm-panel {
   display: none;
   margin-top: 25px;
-  padding: 20px;
+  padding: 25px;
   background: #e9eee5;
-  color: var(--ink);
   line-height: 1.9;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
 
-.form-result.show { display: block; }
+.confirm-panel.show { display: block; }
+
+.confirm-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #d4ddd1;
+}
+
+.confirm-label {
+  display: block;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.confirm-value {
+  white-space: pre-wrap;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.confirm-actions button {
+  flex: 1;
+}
+
+.secondary-button {
+  background: #737970;
+}
+
+.success-message {
+  display: none;
+  margin-top: 25px;
+  padding: 22px;
+  background: #e9eee5;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.success-message.show { display: block; }
 
 footer {
   padding: 30px 7%;
@@ -332,6 +364,8 @@ footer {
   .work-image { height: 230px; }
 
   .contact-form { padding: 23px 18px; }
+
+  .confirm-actions { flex-direction: column; }
 
   footer {
     flex-direction: column;
@@ -396,10 +430,7 @@ footer {
       <div class="work-content">
         <span class="work-number">WORK 01 / CAFE</span>
         <h3>Mellow Coffee</h3>
-        <p>
-          落ち着いた時間を過ごせるカフェをイメージしたWebサイト。
-          メニューや店舗情報を見やすくまとめました。
-        </p>
+        <p>落ち着いた時間を過ごせるカフェをイメージしたWebサイト。メニューや店舗情報を見やすくまとめました。</p>
         <a class="work-button" href="index.html">サイトを見る →</a>
       </div>
     </article>
@@ -411,10 +442,7 @@ footer {
       <div class="work-content">
         <span class="work-number">WORK 02 / BEAUTY SALON</span>
         <h3>LUMIÈRE</h3>
-        <p>
-          上品で落ち着いた美容室をイメージしたWebサイト。
-          メニューやスタッフ、店舗情報を紹介しています。
-        </p>
+        <p>上品で落ち着いた美容室をイメージしたWebサイト。メニューやスタッフ、店舗情報を紹介しています。</p>
         <a class="work-button" href="salon.html">サイトを見る →</a>
       </div>
     </article>
@@ -426,10 +454,7 @@ footer {
       <div class="work-content">
         <span class="work-number">WORK 03 / IT COMPANY</span>
         <h3>NEXUS TECH</h3>
-        <p>
-          IT企業をイメージしたコーポレートサイト。
-          事業内容や企業の強みを整理し、信頼感のあるデザインにしました。
-        </p>
+        <p>IT企業をイメージしたコーポレートサイト。事業内容や企業の強みを整理したデザインです。</p>
         <a class="work-button" href="company.html">サイトを見る →</a>
       </div>
     </article>
@@ -457,36 +482,72 @@ footer {
   <h2>CONTACT</h2>
   <p class="contact-intro">
     ホームページ制作についてのご相談を想定したデモフォームです。<br>
-    下のフォームから入力内容を確認できます。
+    入力内容を確認してから、デモの確認完了画面に進めます。
   </p>
 
   <form class="contact-form" id="contact-form">
-    <div class="form-group">
-      <label for="name">お名前 <span class="required">必須</span></label>
-      <input type="text" id="name" name="name"
-        placeholder="お名前を入力してください" required maxlength="80">
+    <div id="input-area">
+      <div class="form-group">
+        <label for="name">お名前 <span class="required">必須</span></label>
+        <input type="text" id="name" name="name"
+          placeholder="お名前を入力してください" required maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label for="email">メールアドレス <span class="required">必須</span></label>
+        <input type="email" id="email" name="email"
+          placeholder="example@email.com" required maxlength="254">
+      </div>
+
+      <div class="form-group">
+        <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
+        <textarea id="message" name="message"
+          placeholder="ご相談内容を入力してください" required maxlength="3000"></textarea>
+      </div>
+
+      <button class="work-button" type="submit">入力内容を確認する →</button>
     </div>
 
-    <div class="form-group">
-      <label for="email">メールアドレス <span class="required">必須</span></label>
-      <input type="email" id="email" name="email"
-        placeholder="example@email.com" required maxlength="254">
+    <div class="confirm-panel" id="confirm-panel">
+      <h3>入力内容の確認</h3>
+      <p>以下の内容でよろしいですか？</p>
+
+      <div class="confirm-row">
+        <span class="confirm-label">お名前</span>
+        <span class="confirm-value" id="confirm-name"></span>
+      </div>
+
+      <div class="confirm-row">
+        <span class="confirm-label">メールアドレス</span>
+        <span class="confirm-value" id="confirm-email"></span>
+      </div>
+
+      <div class="confirm-row">
+        <span class="confirm-label">お問い合わせ内容</span>
+        <span class="confirm-value" id="confirm-message"></span>
+      </div>
+
+      <div class="confirm-actions">
+        <button class="work-button secondary-button" type="button" id="edit-button">
+          内容を修正する
+        </button>
+        <button class="work-button" type="button" id="finish-button">
+          確認を完了する
+        </button>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
-      <textarea id="message" name="message"
-        placeholder="ご相談内容を入力してください" required maxlength="3000"></textarea>
+    <div class="success-message" id="success-message" role="status" aria-live="polite">
+      <strong>確認が完了しました！</strong><br>
+      これはデモフォームです。入力内容は送信・保存されていません。実際のメール送信も行われていません。
+      <button class="work-button" type="button" id="reset-button">
+        最初に戻る
+      </button>
     </div>
-
-    <button class="work-button" type="submit">入力内容を確認する →</button>
 
     <p class="form-note">
-      ※このフォームはポートフォリオ用のデモです。入力内容は送信・保存されず、実際のメールも届きません。
-      個人情報や本当の連絡先は入力しないでください。
+      ※このフォームはポートフォリオ用のデモです。入力内容は送信・保存されず、実際のメールも届きません。個人情報や本当の連絡先は入力しないでください。
     </p>
-
-    <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
   </form>
 </section>
 
@@ -499,7 +560,13 @@ footer {
 
 <script>
 const contactForm = document.getElementById('contact-form');
-const formResult = document.getElementById('form-result');
+const inputArea = document.getElementById('input-area');
+const confirmPanel = document.getElementById('confirm-panel');
+const successMessage = document.getElementById('success-message');
+
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
 
 contactForm.addEventListener('submit', function(event) {
   event.preventDefault();
@@ -508,12 +575,28 @@ contactForm.addEventListener('submit', function(event) {
     return;
   }
 
-  const name = document.getElementById('name').value.trim();
+  document.getElementById('confirm-name').textContent = nameInput.value.trim();
+  document.getElementById('confirm-email').textContent = emailInput.value.trim();
+  document.getElementById('confirm-message').textContent = messageInput.value.trim();
 
-  formResult.textContent =
-    name + ' 様、入力内容の確認が完了しました！これはデモフォームです。実際のメール送信は行われていません。';
+  inputArea.style.display = 'none';
+  confirmPanel.classList.add('show');
+});
 
-  formResult.classList.add('show');
+document.getElementById('edit-button').addEventListener('click', function() {
+  confirmPanel.classList.remove('show');
+  inputArea.style.display = 'block';
+});
+
+document.getElementById('finish-button').addEventListener('click', function() {
+  confirmPanel.classList.remove('show');
+  successMessage.classList.add('show');
+});
+
+document.getElementById('reset-button').addEventListener('click', function() {
+  contactForm.reset();
+  successMessage.classList.remove('show');
+  inputArea.style.display = 'block';
 });
 </script>
 
