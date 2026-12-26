@@ -4,378 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEB STUDIO | Web Design Portfolio</title>
 <meta name="description" content="お店や企業の魅力を伝えるホームページ制作ポートフォリオです。">
+<title>WEB STUDIO | Web Design Portfolio</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
 :root {
-  --ink: #20251f;
-  --muted: #737970;
-  --paper: #f7f7f2;
-  --green: #526b58;
-  --line: #e5e7df;
+  --ink:#20251f;
+  --muted:#737970;
+  --paper:#f7f7f2;
+  --green:#526b58;
+  --line:#e5e7df;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 30px;
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
 }
 
 body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font-family: 'DM Sans','Noto Sans JP',sans-serif;
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:'DM Sans','Noto Sans JP',sans-serif;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color:inherit; text-decoration:none; }
 
 header {
-  min-height: 76px;
-  padding: 15px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(247,247,242,.96);
+  min-height:76px;
+  padding:15px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+  background:rgba(247,247,242,.96);
 }
 
 .logo {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:2px;
 }
 
 nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  font-size: 13px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:12px;
 }
 
-nav a:hover { color: var(--green); }
+nav a:hover { color:var(--green); }
 
 .hero {
-  min-height: 590px;
-  padding: 110px 10%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(120deg,#e9eee5,#f7f7f2 70%);
+  min-height:590px;
+  padding:110px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:linear-gradient(120deg,#e9eee5,#f7f7f2 70%);
 }
 
 .eyebrow,.section-label {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
 }
 
 .hero h1 {
-  margin: 25px 0;
-  font-size: clamp(42px,7vw,82px);
-  line-height: 1.16;
-  letter-spacing: -3px;
+  margin:25px 0;
+  font-size:clamp(42px,7vw,82px);
+  line-height:1.16;
+  letter-spacing:-3px;
 }
 
 .hero p {
-  max-width: 560px;
-  color: var(--muted);
-  line-height: 2.1;
-  font-size: 15px;
+  max-width:560px;
+  color:var(--muted);
+  line-height:2.1;
+  font-size:15px;
 }
 
 .hero-link {
-  margin-top: 25px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  font-weight: 700;
+  margin-top:25px;
+  display:inline-flex;
+  gap:12px;
+  font-size:13px;
+  font-weight:700;
 }
 
-.section { padding: 105px 10%; }
+.section { padding:100px 10%; }
 
 .section h2 {
-  margin: 12px 0 18px;
-  font-size: 36px;
-  letter-spacing: 1px;
+  margin:12px 0 18px;
+  font-size:36px;
 }
 
 .intro {
-  max-width: 650px;
-  color: var(--muted);
-  line-height: 2;
-  font-size: 14px;
+  max-width:650px;
+  color:var(--muted);
+  line-height:2;
+  font-size:14px;
 }
 
 .works {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 32px;
-  margin-top: 48px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px;
+  margin-top:48px;
 }
 
 .work-card {
-  overflow: hidden;
-  background: white;
-  border: 1px solid var(--line);
-  transition: transform .25s,box-shadow .25s;
+  overflow:hidden;
+  background:white;
+  border:1px solid var(--line);
+  transition:transform .25s,box-shadow .25s;
 }
 
 .work-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0,0,0,.07);
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(0,0,0,.07);
 }
 
 .work-image {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  display: block;
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  display:block;
 }
 
-.work-content { padding: 28px; }
+.work-content { padding:28px; }
 
 .work-number {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 2px;
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
 }
 
 .work-content h3 {
-  margin: 12px 0;
-  font-size: 23px;
+  margin:12px 0;
+  font-size:23px;
 }
 
 .work-content p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
 }
 
 .work-button {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 13px 22px;
-  background: var(--green);
-  color: white;
-  font-size: 12px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: opacity .2s;
+  display:inline-block;
+  margin-top:15px;
+  padding:13px 22px;
+  background:var(--green);
+  color:white;
+  font-size:12px;
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  transition:opacity .2s;
 }
 
-.work-button:hover { opacity: .8; }
+.work-button:hover { opacity:.8; }
 
-.about { background: #e9eee5; }
+.about { background:#e9eee5; }
 
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-top: 35px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;
+  margin-top:35px;
 }
 
 .about-item {
-  padding: 28px;
-  background: rgba(255,255,255,.65);
+  padding:28px;
+  background:rgba(255,255,255,.65);
 }
 
-.about-item h3 { font-size: 18px; }
+.about-item h3 { font-size:18px; }
 
 .about-item p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.price-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+
+.price-card {
+  padding:30px 24px;
+  background:white;
+  border:1px solid var(--line);
+}
+
+.price-card.featured {
+  border:2px solid var(--green);
+}
+
+.price-card h3 { font-size:18px; }
+
+.price {
+  margin:18px 0;
+  color:var(--green);
+  font-size:29px;
+  font-weight:700;
+}
+
+.price-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.price-note,.form-note {
+  margin-top:20px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.flow-list {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+  margin-top:40px;
+}
+
+.flow-item {
+  padding:25px 20px;
+  background:white;
+  border:1px solid var(--line);
+}
+
+.flow-number {
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.flow-item h3 { font-size:16px; }
+
+.flow-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.faq-list {
+  max-width:850px;
+  margin-top:35px;
+}
+
+.faq-item {
+  padding:23px 5px;
+  border-bottom:1px solid var(--line);
+}
+
+.faq-item h3 {
+  margin:0 0 10px;
+  font-size:15px;
+}
+
+.faq-item p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
 }
 
 .contact {
-  padding-top: 110px;
-  padding-bottom: 110px;
+  padding-top:110px;
+  padding-bottom:110px;
 }
 
 .contact-intro {
-  color: var(--muted);
-  line-height: 2;
-  font-size: 14px;
+  color:var(--muted);
+  line-height:2;
+  font-size:14px;
 }
 
 .contact-form {
-  max-width: 650px;
-  margin: 40px auto 0;
-  padding: 35px;
-  background: white;
-  border: 1px solid var(--line);
-  text-align: left;
+  max-width:650px;
+  margin:40px auto 0;
+  padding:35px;
+  background:white;
+  border:1px solid var(--line);
 }
 
-.form-group { margin-bottom: 24px; }
+.form-group { margin-bottom:24px; }
 
 .contact-form label {
-  display: block;
-  margin-bottom: 9px;
-  font-size: 13px;
-  font-weight: 700;
+  display:block;
+  margin-bottom:9px;
+  font-size:13px;
+  font-weight:700;
 }
 
 .required {
-  margin-left: 8px;
-  color: #a34d42;
-  font-size: 11px;
+  margin-left:8px;
+  color:#a34d42;
+  font-size:11px;
 }
 
 .contact-form input,
 .contact-form textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--line);
-  background: #fafaf7;
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  border-radius: 0;
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  background:#fafaf7;
+  color:var(--ink);
+  font:inherit;
+  font-size:14px;
 }
 
 .contact-form textarea {
-  resize: vertical;
-  min-height: 150px;
+  resize:vertical;
+  min-height:150px;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
+  outline:2px solid var(--green);
+  outline-offset:2px;
 }
 
-.contact-form button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 5px;
+.contact-form button { width:100%; }
+
+.confirm-panel,.success-message {
+  display:none;
+  margin-top:25px;
+  padding:25px;
+  background:#e9eee5;
+  line-height:1.9;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
-.form-note {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.confirm-panel {
-  display: none;
-  margin-top: 25px;
-  padding: 25px;
-  background: #e9eee5;
-  line-height: 1.9;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.confirm-panel.show { display: block; }
+.confirm-panel.show,.success-message.show { display:block; }
 
 .confirm-row {
-  padding: 12px 0;
-  border-bottom: 1px solid #d4ddd1;
+  padding:12px 0;
+  border-bottom:1px solid #d4ddd1;
 }
 
 .confirm-label {
-  display: block;
-  color: var(--green);
-  font-weight: 700;
+  display:block;
+  color:var(--green);
+  font-weight:700;
 }
 
-.confirm-value {
-  white-space: pre-wrap;
-}
+.confirm-value { white-space:pre-wrap; }
 
 .confirm-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
+  display:flex;
+  gap:12px;
+  margin-top:20px;
 }
 
-.confirm-actions button {
-  flex: 1;
-}
+.confirm-actions button { flex:1; }
 
-.secondary-button {
-  background: #737970;
-}
-
-.success-message {
-  display: none;
-  margin-top: 25px;
-  padding: 22px;
-  background: #e9eee5;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-.success-message.show { display: block; }
+.secondary-button { background:#737970; }
 
 footer {
-  padding: 30px 7%;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  color: var(--muted);
-  font-size: 11px;
+  padding:30px 7%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:900px) {
+  .price-grid { grid-template-columns:1fr 1fr; }
+  .flow-list { grid-template-columns:1fr 1fr; }
 }
 
 @media(max-width:700px) {
   header {
-    padding: 18px 5%;
-    min-height: 68px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 15px;
+    padding:18px 5%;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:15px;
   }
 
-  nav {
-    gap: 18px;
-    font-size: 12px;
-  }
+  nav { gap:15px; font-size:11px; }
 
   .hero {
-    min-height: 500px;
-    padding: 80px 7%;
+    min-height:500px;
+    padding:80px 7%;
   }
 
   .hero h1 {
-    letter-spacing: -2px;
-    font-size: clamp(39px,10vw,58px);
+    letter-spacing:-2px;
+    font-size:clamp(39px,10vw,58px);
   }
 
-  .hero p { font-size: 14px; }
+  .hero p { font-size:14px; }
 
-  .section { padding: 75px 7%; }
+  .section { padding:75px 7%; }
+  .section h2 { font-size:29px; }
 
-  .section h2 { font-size: 29px; }
+  .works,.about-grid,.price-grid,.flow-list {
+    grid-template-columns:1fr;
+  }
 
-  .works,.about-grid { grid-template-columns: 1fr; }
-
-  .work-image { height: 230px; }
-
-  .contact-form { padding: 23px 18px; }
-
-  .confirm-actions { flex-direction: column; }
+  .work-image { height:230px; }
+  .contact-form { padding:23px 18px; }
+  .confirm-actions { flex-direction:column; }
 
   footer {
-    flex-direction: column;
-    padding: 25px 7%;
+    flex-direction:column;
+    padding:25px 7%;
   }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
 }
 </style>
 </head>
@@ -388,6 +445,9 @@ footer {
     <a href="#about">ABOUT</a>
     <a href="#works">WORKS</a>
     <a href="#services">SERVICE</a>
+    <a href="#pricing">PRICE</a>
+    <a href="#flow">FLOW</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">CONTACT</a>
   </nav>
 </header>
@@ -401,7 +461,7 @@ footer {
     お店やサービスの魅力を、ホームページという形に。<br>
     見やすく、わかりやすく、訪れた人に伝わるWebサイトを目指しています。
   </p>
-  <a class="hero-link" href="#works">VIEW OUR WORKS <span>→</span></a>
+  <a class="hero-link" href="#works">VIEW OUR WORKS →</a>
 </section>
 
 <section class="section" id="about">
@@ -422,11 +482,8 @@ footer {
   </p>
 
   <div class="works">
-
     <article class="work-card">
-      <img class="work-image"
-        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
-        alt="カフェのコーヒー">
+      <img class="work-image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="カフェのコーヒー">
       <div class="work-content">
         <span class="work-number">WORK 01 / CAFE</span>
         <h3>Mellow Coffee</h3>
@@ -436,9 +493,7 @@ footer {
     </article>
 
     <article class="work-card">
-      <img class="work-image"
-        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
-        alt="美容室の店内">
+      <img class="work-image" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="美容室の店内">
       <div class="work-content">
         <span class="work-number">WORK 02 / BEAUTY SALON</span>
         <h3>LUMIÈRE</h3>
@@ -448,9 +503,7 @@ footer {
     </article>
 
     <article class="work-card">
-      <img class="work-image"
-        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
-        alt="モダンなオフィス">
+      <img class="work-image" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="モダンなオフィス">
       <div class="work-content">
         <span class="work-number">WORK 03 / IT COMPANY</span>
         <h3>NEXUS TECH</h3>
@@ -458,7 +511,6 @@ footer {
         <a class="work-button" href="company.html">サイトを見る →</a>
       </div>
     </article>
-
   </div>
 </section>
 
@@ -477,32 +529,116 @@ footer {
   </div>
 </section>
 
+<section class="section" id="pricing">
+  <span class="section-label">04 — PRICE</span>
+  <h2>制作料金</h2>
+  <p class="intro">以下はポートフォリオ用の仮料金です。実際の提供価格ではありません。</p>
+
+  <div class="price-grid">
+    <div class="price-card">
+      <span class="work-number">PLAN 01</span>
+      <h3>シンプルプラン</h3>
+      <div class="price">¥10,000〜</div>
+      <p>1ページのシンプルなサイトを想定。</p>
+      <p>・トップページ<br>・基本情報の掲載<br>・スマートフォン対応</p>
+    </div>
+
+    <div class="price-card featured">
+      <span class="work-number">PLAN 02</span>
+      <h3>スタンダード</h3>
+      <div class="price">¥30,000〜</div>
+      <p>複数ページで情報を整理するサイトを想定。</p>
+      <p>・複数ページ構成<br>・デザイン調整<br>・スマートフォン対応</p>
+    </div>
+
+    <div class="price-card">
+      <span class="work-number">PLAN 03</span>
+      <h3>プレミアム</h3>
+      <div class="price">¥50,000〜</div>
+      <p>多くの情報を掲載するサイトを想定。</p>
+      <p>・複数ページ構成<br>・デザイン調整<br>・ページ内導線の設計</p>
+    </div>
+  </div>
+
+  <p class="price-note">※料金は練習用の仮表示です。実際の受注価格・契約条件を示すものではありません。</p>
+</section>
+
+<section class="section about" id="flow">
+  <span class="section-label">05 — FLOW</span>
+  <h2>制作の流れ</h2>
+  <p class="intro">ホームページ制作の基本的な進め方を紹介します。</p>
+
+  <div class="flow-list">
+    <div class="flow-item">
+      <span class="flow-number">STEP 01</span>
+      <h3>相談・ヒアリング</h3>
+      <p>サイトの目的や掲載したい情報、デザインの希望を整理します。</p>
+    </div>
+    <div class="flow-item">
+      <span class="flow-number">STEP 02</span>
+      <h3>構成・設計</h3>
+      <p>必要なページや情報の配置を考え、全体の構成を決めます。</p>
+    </div>
+    <div class="flow-item">
+      <span class="flow-number">STEP 03</span>
+      <h3>デザイン・制作</h3>
+      <p>見やすさや使いやすさを意識してWebサイトを制作します。</p>
+    </div>
+    <div class="flow-item">
+      <span class="flow-number">STEP 04</span>
+      <h3>確認・公開</h3>
+      <p>表示やリンクを確認し、問題がないことを確かめてから公開します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <span class="section-label">06 — FAQ</span>
+  <h2>よくある質問</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Q. スマートフォンにも対応できますか？</h3>
+      <p>A. はい。このポートフォリオのサンプルもスマートフォンで見やすい表示を意識しています。</p>
+    </div>
+    <div class="faq-item">
+      <h3>Q. 制作期間はどのくらいですか？</h3>
+      <p>A. ページ数や内容によって異なります。必要な情報を確認してから検討します。</p>
+    </div>
+    <div class="faq-item">
+      <h3>Q. デザインの変更はできますか？</h3>
+      <p>A. 制作内容や変更範囲を確認したうえで対応方法を検討します。</p>
+    </div>
+    <div class="faq-item">
+      <h3>Q. 問い合わせフォームは使えますか？</h3>
+      <p>A. 現在のフォームはデモ用です。実際のメール送信機能はありません。</p>
+    </div>
+  </div>
+</section>
+
 <section class="section contact" id="contact">
-  <span class="section-label">04 — CONTACT</span>
+  <span class="section-label">07 — CONTACT</span>
   <h2>CONTACT</h2>
   <p class="contact-intro">
     ホームページ制作についてのご相談を想定したデモフォームです。<br>
-    入力内容を確認してから、デモの確認完了画面に進めます。
+    入力内容を確認してからデモの確認完了画面に進めます。
   </p>
 
   <form class="contact-form" id="contact-form">
     <div id="input-area">
       <div class="form-group">
         <label for="name">お名前 <span class="required">必須</span></label>
-        <input type="text" id="name" name="name"
-          placeholder="お名前を入力してください" required maxlength="80">
+        <input type="text" id="name" required maxlength="80" placeholder="お名前を入力してください">
       </div>
 
       <div class="form-group">
         <label for="email">メールアドレス <span class="required">必須</span></label>
-        <input type="email" id="email" name="email"
-          placeholder="example@email.com" required maxlength="254">
+        <input type="email" id="email" required maxlength="254" placeholder="example@email.com">
       </div>
 
       <div class="form-group">
         <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
-        <textarea id="message" name="message"
-          placeholder="ご相談内容を入力してください" required maxlength="3000"></textarea>
+        <textarea id="message" required maxlength="3000" placeholder="ご相談内容を入力してください"></textarea>
       </div>
 
       <button class="work-button" type="submit">入力内容を確認する →</button>
@@ -516,33 +652,25 @@ footer {
         <span class="confirm-label">お名前</span>
         <span class="confirm-value" id="confirm-name"></span>
       </div>
-
       <div class="confirm-row">
         <span class="confirm-label">メールアドレス</span>
         <span class="confirm-value" id="confirm-email"></span>
       </div>
-
       <div class="confirm-row">
         <span class="confirm-label">お問い合わせ内容</span>
         <span class="confirm-value" id="confirm-message"></span>
       </div>
 
       <div class="confirm-actions">
-        <button class="work-button secondary-button" type="button" id="edit-button">
-          内容を修正する
-        </button>
-        <button class="work-button" type="button" id="finish-button">
-          確認を完了する
-        </button>
+        <button class="work-button secondary-button" type="button" id="edit-button">内容を修正する</button>
+        <button class="work-button" type="button" id="finish-button">確認を完了する</button>
       </div>
     </div>
 
     <div class="success-message" id="success-message" role="status" aria-live="polite">
       <strong>確認が完了しました！</strong><br>
       これはデモフォームです。入力内容は送信・保存されていません。実際のメール送信も行われていません。
-      <button class="work-button" type="button" id="reset-button">
-        最初に戻る
-      </button>
+      <button class="work-button" type="button" id="reset-button">最初に戻る</button>
     </div>
 
     <p class="form-note">
@@ -571,9 +699,7 @@ const messageInput = document.getElementById('message');
 contactForm.addEventListener('submit', function(event) {
   event.preventDefault();
 
-  if (!contactForm.reportValidity()) {
-    return;
-  }
+  if (!contactForm.reportValidity()) return;
 
   document.getElementById('confirm-name').textContent = nameInput.value.trim();
   document.getElementById('confirm-email').textContent = emailInput.value.trim();
