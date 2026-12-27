@@ -1,282 +1,603 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEB STUDIO | Website Proposal</title>
-<meta name="description" content="店舗向けホームページ制作のご提案。WEB STUDIOの制作サンプルをご紹介します。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<title>WEB STUDIO | 制作のご提案</title>
+<meta name="description" content="お店やサービスの魅力を伝えるホームページ制作のご提案です。">
 <style>
-:root{
-  --bg:#f7f6f1;
-  --white:#fff;
-  --ink:#292c27;
-  --muted:#777b70;
-  --green:#64745e;
-  --line:#e5e5dc;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #f7f6f1;
+  --paper: #fffefa;
+  --text: #33372f;
+  --sub: #77796f;
+  --green: #68745c;
+  --line: #e5e4dc;
+  --light: #eeefe8;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Noto Sans JP",sans-serif;
-  font-weight:300;
-  line-height:1.9;
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.9;
+  letter-spacing: .04em;
 }
-a{color:inherit;text-decoration:none}
-header{
-  height:75px;padding:0 8%;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(255,255,255,.8);
-  border-bottom:1px solid var(--line);
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.logo{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:.1em}
-.logo span{display:block;font-family:inherit;font-size:9px;letter-spacing:.25em;color:var(--muted)}
-header a:last-child{
-  font-size:11px;color:var(--green);
-  border:1px solid var(--green);padding:8px 18px;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247,246,241,.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
 }
-.hero{
-  padding:125px 8% 115px;
-  background:#e7e9df;
-  text-align:center;
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
-.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--green)}
-.hero h1{
-  font-family:"Playfair Display",serif;
-  font-size:clamp(45px,8vw,85px);
-  font-weight:400;line-height:1.2;margin:20px 0;
+
+.logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 19px;
+  letter-spacing: .12em;
+  font-weight: 600;
 }
-.hero p{font-size:14px;line-height:2.4;color:#62675b}
-.hero .note{margin-top:30px;font-size:10px;color:#777b70}
-.section{padding:90px 8%}
-.inner{max-width:1000px;margin:auto}
-.heading{text-align:center;margin-bottom:45px}
-.heading span{font-family:"Playfair Display",serif;color:var(--green);font-size:14px;letter-spacing:.2em}
-.heading h2{font-size:28px;font-weight:400;margin-top:5px}
-.heading p{font-size:11px;color:var(--muted);margin-top:10px}
-.intro{background:var(--white)}
-.intro-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:55px;align-items:center;
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--sub);
 }
-.intro h3{font-size:23px;font-weight:400;line-height:1.9;margin-bottom:20px}
-.intro p{font-size:13px;color:var(--muted);line-height:2.4}
-.intro-photo{height:370px;background:#e3e4dc;overflow:hidden}
-.intro-photo img{width:100%;height:100%;object-fit:cover}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.work-card{
-  background:var(--white);border:1px solid var(--line);
-  overflow:hidden;transition:.25s;
+
+.nav-links a:hover { color: var(--green); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(28,34,25,.65), rgba(28,34,25,.12)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color: white;
 }
-.work-card:hover{transform:translateY(-4px)}
-.work-card img{width:100%;height:260px;object-fit:cover}
-.work-body{padding:24px}
-.work-body .tag{font-size:9px;color:var(--green);letter-spacing:.15em}
-.work-body h3{font-size:20px;font-weight:400;margin:7px 0}
-.work-body p{font-size:12px;color:var(--muted);line-height:2}
-.work-body a{
-  display:inline-block;margin-top:18px;
-  font-size:11px;color:var(--green);
-  border-bottom:1px solid var(--green);padding-bottom:3px;
+
+.hero-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 30px;
 }
-.services{background:#e9ebe3}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.service{
-  background:var(--white);padding:30px 23px;
-  border:1px solid var(--line);
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
 }
-.service .number{font-family:"Playfair Display",serif;color:var(--green);font-size:25px}
-.service h3{font-size:15px;font-weight:500;margin:12px 0}
-.service p{font-size:11px;color:var(--muted);line-height:2.2}
-.flow{background:var(--white)}
-.flow-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.flow-item{text-align:center;padding:20px 8px;border:1px solid var(--line)}
-.flow-item span{font-family:"Playfair Display",serif;color:var(--green);font-size:25px}
-.flow-item h3{font-size:13px;font-weight:500;margin:8px 0}
-.flow-item p{font-size:10px;color:var(--muted)}
-.contact{text-align:center;background:#4d5c48;color:white;padding:85px 8%}
-.contact .eyebrow{color:#dce4d6}
-.contact h2{font-family:"Playfair Display",serif;font-size:47px;font-weight:400;margin:10px 0}
-.contact p{font-size:12px;line-height:2.3;color:#e5e8e1}
-.contact a{
-  display:inline-block;margin-top:25px;
-  background:white;color:#4d5c48;
-  padding:13px 35px;font-size:11px;letter-spacing:.1em;
+
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 22px 0;
 }
-footer{text-align:center;padding:35px 15px;color:var(--muted);font-size:10px}
-footer strong{font-family:"Playfair Display",serif;font-size:22px;font-weight:400;display:block;color:var(--ink)}
-.disclaimer{max-width:750px;margin:20px auto 0;line-height:2}
-@media(max-width:700px){
-  header{padding:0 5%}
-  .hero{padding:90px 7%}
-  .section{padding:70px 7%}
-  .intro-grid{grid-template-columns:1fr;gap:25px}
-  .intro-photo{height:270px}
-  .work-grid{grid-template-columns:1fr}
-  .work-card img{height:230px}
-  .service-grid{grid-template-columns:1fr}
-  .flow-list{grid-template-columns:1fr 1fr}
-  .contact h2{font-size:39px}
+
+.hero p {
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 30px;
+  border: 1px solid white;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.hero-button:hover {
+  background: white;
+  color: var(--text);
+}
+
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 95px 30px;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.section-heading h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.intro {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro p {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 2.4;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.work-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.work-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.work-content { padding: 24px; }
+
+.work-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.work-content p {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.work-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 12px;
+  border-bottom: 1px solid var(--green);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 30px 25px;
+}
+
+.service-card .number {
+  color: var(--green);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 25px;
+}
+
+.service-card h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.service-card p {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.price-section {
+  background: var(--light);
+  max-width: none;
+}
+
+.price-inner {
+  max-width: 1040px;
+  margin: auto;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.price-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.price-card h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.price {
+  color: var(--green);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.price-card p {
+  color: var(--sub);
+  font-size: 12px;
+  margin: 0;
+}
+
+.price-note {
+  margin-top: 25px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.flow-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.flow-item {
+  padding: 25px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.flow-item span {
+  color: var(--green);
+  font-size: 11px;
+}
+
+.flow-item h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.flow-item p {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.contact {
+  text-align: center;
+  background: var(--green);
+  color: white;
+  max-width: none;
+  padding: 85px 25px;
+}
+
+.contact h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.contact p {
+  font-size: 13px;
+  color: rgba(255,255,255,.8);
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 35px;
+  border: 1px solid white;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.contact-button:hover {
+  background: white;
+  color: var(--green);
+}
+
+footer {
+  padding: 28px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero { min-height: 480px; }
+
+  section { padding: 70px 20px; }
+
+  .works-grid,
+  .service-grid,
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading h2 { font-size: 25px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <a href="#" class="logo">WEB STUDIO<span>WEBSITE DESIGN</span></a>
-  <a href="#works">制作サンプルを見る</a>
+  <nav class="nav">
+    <a class="logo" href="#">WEB STUDIO</a>
+    <div class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#works">WORKS</a>
+      <a href="#service">SERVICE</a>
+      <a href="#price">PRICE</a>
+      <a href="#flow">FLOW</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="eyebrow">WEBSITE DESIGN PROPOSAL</div>
-  <h1>Make your business<br>more attractive.</h1>
-  <p>
-    お店の魅力が、もっと伝わるホームページを。<br>
-    見やすく、使いやすく、印象に残るWebサイトをご提案します。
-  </p>
-  <div class="note">WEB STUDIO / PORTFOLIO</div>
-</section>
+<main>
 
-<section class="section intro">
-  <div class="inner intro-grid">
-    <div>
-      <div class="eyebrow">ABOUT US</div>
-      <h3>お店の個性を、<br>Webサイトという形に。</h3>
-      <p>
-        お店の雰囲気やサービスの魅力を整理し、
-        初めて訪れる方にも伝わりやすいホームページを制作します。
-      </p>
-      <p style="margin-top:15px">
-        スマートフォンでの見やすさを大切にし、
-        必要な情報へ迷わずたどり着ける構成を目指しています。
-      </p>
-    </div>
-    <div class="intro-photo">
-      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="デザイン作業スペースのイメージ">
-    </div>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Website Design Proposal</div>
+    <h1>お店の魅力を、<br>伝わるかたちに。</h1>
+    <p>
+      お店やサービスの雰囲気に合わせた、<br>
+      見やすく使いやすいホームページをご提案します。
+    </p>
+    <a class="hero-button" href="#works">制作サンプルを見る</a>
   </div>
-</section>
+</div>
 
-<section class="section" id="works">
-  <div class="inner">
-    <div class="heading">
-      <span>WORKS</span>
-      <h2>制作サンプル</h2>
-      <p>デザイン・構成・スマートフォン対応の制作例です。</p>
+<section id="about">
+  <div class="intro">
+    <div class="section-heading">
+      <span>ABOUT</span>
+      <h2>ホームページ制作のご提案</h2>
     </div>
-    <div class="work-grid">
-      <article class="work-card">
-        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="カフェのイメージ">
-        <div class="work-body">
-          <div class="tag">CAFE / DEMO</div>
-          <h3>Mellow Coffee</h3>
-          <p>落ち着いた雰囲気とメニューの見やすさを意識したカフェのデモサイト。</p>
-          <a href="https://xiongtianliulai-commits.github.io/web-studio/" target="_blank" rel="noopener">サイトを見る →</a>
-        </div>
-      </article>
-      <article class="work-card">
-        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85" alt="美容室のイメージ">
-        <div class="work-body">
-          <div class="tag">SALON / DEMO</div>
-          <h3>LUMIÈRE</h3>
-          <p>上品で柔らかい印象を大切にした美容室のデモサイト。</p>
-          <a href="https://xiongtianliulai-commits.github.io/web-studio/salon.html" target="_blank" rel="noopener">サイトを見る →</a>
-        </div>
-      </article>
-      <article class="work-card">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85" alt="オフィスのイメージ">
-        <div class="work-body">
-          <div class="tag">CORPORATE / DEMO</div>
-          <h3>NEXUS TECH</h3>
-          <p>情報の整理と信頼感を意識した企業サイトのデモ。</p>
-          <a href="https://xiongtianliulai-commits.github.io/web-studio/company.html" target="_blank" rel="noopener">サイトを見る →</a>
-        </div>
-      </article>
-      <article class="work-card">
-        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=900&q=85" alt="ヘアスタイルのイメージ">
-        <div class="work-body">
-          <div class="tag">SALON / PROPOSAL DEMO</div>
-          <h3>NAIMa Design Concept</h3>
-          <p>公開情報を参考に、ボブ・ショートを意識して自主制作した提案用デモ。</p>
-          <a href="https://xiongtianliulai-commits.github.io/web-studio/naima.html" target="_blank" rel="noopener">サイトを見る →</a>
-        </div>
-      </article>
-    </div>
-    <p style="font-size:10px;color:#777b70;text-align:center;margin-top:25px">
-      ※掲載作品は自主制作のデモ・提案サンプルです。実際の依頼実績ではありません。
+    <p>
+      お店の魅力や大切にしている想いを、ホームページを通して
+      お客様に届けるお手伝いをします。<br>
+      スマートフォンでも見やすく、必要な情報が伝わりやすい
+      シンプルなデザインを大切にしています。
     </p>
   </div>
 </section>
 
-<section class="section services">
-  <div class="inner">
-    <div class="heading">
-      <span>SERVICE</span>
-      <h2>制作できること</h2>
-      <p>目的やご希望に合わせて構成をご提案します。</p>
-    </div>
-    <div class="service-grid">
-      <div class="service">
-        <div class="number">01</div>
-        <h3>ホームページ制作</h3>
-        <p>お店やサービスの特徴を整理し、必要な情報を見やすく掲載します。</p>
-      </div>
-      <div class="service">
-        <div class="number">02</div>
-        <h3>スマートフォン対応</h3>
-        <p>スマートフォンでも読みやすく、操作しやすいレイアウトを設計します。</p>
-      </div>
-      <div class="service">
-        <div class="number">03</div>
-        <h3>デザインの調整</h3>
-        <p>色・写真・文字・ページ構成を、ご希望に合わせて調整します。</p>
-      </div>
-    </div>
+<section id="works">
+  <div class="section-heading">
+    <span>WORKS</span>
+    <h2>制作サンプル</h2>
+    <p>業種や雰囲気に合わせたデザイン例です。</p>
   </div>
-</section>
 
-<section class="section flow">
-  <div class="inner">
-    <div class="heading">
-      <span>FLOW</span>
-      <h2>制作の流れ</h2>
-      <p>内容を確認しながら、段階的に進めます。</p>
-    </div>
-    <div class="flow-list">
-      <div class="flow-item"><span>01</span><h3>ご相談</h3><p>目的・ご希望を確認</p></div>
-      <div class="flow-item"><span>02</span><h3>構成・デザイン</h3><p>ページの内容を設計</p></div>
-      <div class="flow-item"><span>03</span><h3>制作・確認</h3><p>画面を確認して調整</p></div>
-      <div class="flow-item"><span>04</span><h3>公開</h3><p>公開方法を相談</p></div>
-    </div>
+  <div class="works-grid">
+    <article class="work-card">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85" alt="カフェの店内">
+      <div class="work-content">
+        <h3>CAFE DESIGN</h3>
+        <p>カフェ・飲食店向けのホームページデザイン。</p>
+        <a class="work-link" href="index.html">サンプルを見る →</a>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="美容室の店内">
+      <div class="work-content">
+        <h3>SALON DESIGN</h3>
+        <p>美容室・サロン向けの落ち着いたデザイン。</p>
+        <a class="work-link" href="salon.html">サンプルを見る →</a>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="オフィス">
+      <div class="work-content">
+        <h3>COMPANY DESIGN</h3>
+        <p>会社・事業者向けのシンプルなデザイン。</p>
+        <a class="work-link" href="company.html">サンプルを見る →</a>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="レストラン">
+      <div class="work-content">
+        <h3>NAIMA DESIGN</h3>
+        <p>飲食店向けの上品で落ち着いたデザイン。</p>
+        <a class="work-link" href="naima.html">サンプルを見る →</a>
+      </div>
+    </article>
   </div>
-</section>
 
-<section class="contact">
-  <div class="eyebrow">CONTACT</div>
-  <h2>Let's talk.</h2>
-  <p>
-    ホームページ制作についてのご相談を承ります。<br>
-    ご希望やお困りごとをお聞かせください。
+  <p style="text-align:center;margin-top:30px;font-size:12px;color:#77796f;">
+    その他の制作サンプルは
+    <a href="portfolio.html" style="color:#68745c;border-bottom:1px solid;">ポートフォリオ</a>
+    からご覧いただけます。
   </p>
-  <a href="https://xiongtianliulai-commits.github.io/web-studio/portfolio.html" target="_blank" rel="noopener">
-    ポートフォリオを見る
-  </a>
 </section>
+
+<section id="service">
+  <div class="section-heading">
+    <span>SERVICE</span>
+    <h2>対応できること</h2>
+    <p>ホームページの制作から公開後の更新まで対応します。</p>
+  </div>
+
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="number">01</div>
+      <h3>ホームページ制作</h3>
+      <p>お店や会社のイメージに合わせたホームページを制作します。</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">02</div>
+      <h3>スマートフォン対応</h3>
+      <p>スマートフォンやパソコンなど、画面サイズに合わせて見やすく調整します。</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">03</div>
+      <h3>公開後の更新・修正</h3>
+      <p>営業時間やメニュー、写真など、公開後の情報変更にも対応します。</p>
+    </div>
+  </div>
+</section>
+
+<div class="price-section" id="price">
+  <div class="price-inner">
+    <section style="padding-bottom:35px;">
+      <div class="section-heading">
+        <span>PRICE</span>
+        <h2>料金の目安</h2>
+        <p>ご希望の内容に合わせて、事前にお見積もりします。</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>ホームページ制作</h3>
+          <div class="price">10,000円〜</div>
+          <p>ページ数や掲載内容、必要な機能によって変動します。</p>
+        </div>
+
+        <div class="price-card">
+          <h3>文章の軽微な修正</h3>
+          <div class="price">1,000円〜 / 回</div>
+          <p>営業時間や説明文など、既存ページの文章変更。</p>
+        </div>
+
+        <div class="price-card">
+          <h3>写真・メニューの差し替え</h3>
+          <div class="price">2,000円〜 / 回</div>
+          <p>写真やメニュー情報など、掲載内容の差し替え。</p>
+        </div>
+
+        <div class="price-card">
+          <h3>ページ追加・大きな変更</h3>
+          <div class="price">別途お見積もり</div>
+          <p>新しいページの追加やデザインの大幅な変更など。</p>
+        </div>
+      </div>
+
+      <div class="price-note">
+        ※上記は料金の目安です。作業内容や分量によって正式な料金をご案内します。<br>
+        ※修正・更新作業は、内容を確認してから着手します。<br>
+        ※ドメイン・サーバーなどの利用料金が発生する場合は、制作費とは別になります。<br>
+        ※作業開始前に料金をご案内し、ご納得いただいてから進めます。
+      </div>
+    </section>
+  </div>
+</div>
+
+<section id="flow">
+  <div class="section-heading">
+    <span>FLOW</span>
+    <h2>制作の流れ</h2>
+    <p>ご相談から公開まで、順番に進めていきます。</p>
+  </div>
+
+  <div class="flow-list">
+    <div class="flow-item">
+      <span>STEP 01</span>
+      <h3>お問い合わせ</h3>
+      <p>ご希望やお困りごとをお聞かせください。</p>
+    </div>
+
+    <div class="flow-item">
+      <span>STEP 02</span>
+      <h3>お見積もり</h3>
+      <p>内容を確認し、制作内容と料金をご案内します。</p>
+    </div>
+
+    <div class="flow-item">
+      <span>STEP 03</span>
+      <h3>制作・確認</h3>
+      <p>制作したページをご確認いただき、必要に応じて調整します。</p>
+    </div>
+
+    <div class="flow-item">
+      <span>STEP 04</span>
+      <h3>公開</h3>
+      <p>最終確認後、ホームページを公開します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">CONTACT</div>
+  <h2>まずはお気軽にご相談ください。</h2>
+  <p>
+    ホームページ制作や更新について、<br>
+    ご希望をお聞かせください。
+  </p>
+  <a class="contact-button" href="portfolio.html">お問い合わせ・制作サンプル</a>
+</section>
+
+</main>
 
 <footer>
-  <strong>WEB STUDIO</strong>
-  WEBSITE DESIGN PORTFOLIO
-  <div class="disclaimer">
-    このページは自主制作の営業用サンプルです。掲載している店舗・企業名、写真、文章はデモ用です。
-    実際の制作実績・契約実績を示すものではありません。
-    料金・納期・対応範囲はご相談内容を確認したうえで個別にお見積もりします。
-  </div>
+  © WEB STUDIO
 </footer>
 
 </body>
