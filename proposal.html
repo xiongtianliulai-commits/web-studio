@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEB STUDIO | 制作のご提案</title>
-<meta name="description" content="お店やサービスの魅力を伝えるホームページ制作のご提案です。">
+<title>WEB STUDIO | ホームページ制作のご提案</title>
+<meta name="description" content="お店やサービスの魅力を伝えるホームページを制作します。">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&display=swap');
 
@@ -41,7 +41,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(247,246,241,.95);
+  background: rgba(247,246,241,.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
@@ -73,235 +73,233 @@ header {
 .nav-links a:hover { color: var(--green); }
 
 .hero {
-  min-height: 570px;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(28,34,25,.65), rgba(28,34,25,.12)),
-    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85') center/cover;
-  color: white;
-}
-
-.hero-inner {
-  width: 100%;
   max-width: 1100px;
   margin: auto;
-  padding: 90px 30px;
+  padding: 110px 24px 100px;
 }
 
 .eyebrow {
+  color: var(--green);
   font-size: 11px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
+  letter-spacing: .2em;
+  margin-bottom: 25px;
 }
 
-.hero h1 {
+h1, h2, h3 {
   font-family: 'Noto Serif JP', serif;
-  font-size: clamp(32px, 5vw, 54px);
   font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 58px);
   line-height: 1.6;
-  margin: 22px 0;
+  letter-spacing: .08em;
+  margin: 0 0 25px;
 }
 
 .hero p {
+  color: var(--sub);
   font-size: 14px;
-  line-height: 2.2;
+  max-width: 600px;
 }
 
-.hero-button {
+.hero-line {
+  width: 55px;
+  height: 1px;
+  background: var(--green);
+  margin: 35px 0;
+}
+
+.button {
   display: inline-block;
-  margin-top: 25px;
+  background: var(--green);
+  color: white;
   padding: 13px 30px;
-  border: 1px solid white;
   font-size: 12px;
-  transition: .25s;
+  letter-spacing: .1em;
+  margin-top: 20px;
+  transition: .3s;
 }
 
-.hero-button:hover {
-  background: white;
-  color: var(--text);
+.button:hover {
+  opacity: .8;
+  transform: translateY(-2px);
 }
 
 section {
-  max-width: 1100px;
+  padding: 85px 24px;
+}
+
+.section-inner {
+  max-width: 1000px;
   margin: auto;
-  padding: 95px 30px;
 }
 
 .section-heading {
   margin-bottom: 45px;
 }
 
-.section-heading span {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: .2em;
+.section-heading .eyebrow {
+  margin-bottom: 10px;
 }
 
 .section-heading h2 {
-  font-family: 'Noto Serif JP', serif;
   font-size: 30px;
-  font-weight: 500;
-  margin: 8px 0;
+  margin: 0;
+  letter-spacing: .08em;
 }
 
 .section-heading p {
   color: var(--sub);
   font-size: 13px;
+  margin-top: 15px;
 }
 
 .intro {
-  max-width: 760px;
-  margin: auto;
-  text-align: center;
+  background: var(--paper);
 }
 
-.intro p {
+.intro-text {
+  max-width: 720px;
   color: var(--sub);
   font-size: 14px;
-  line-height: 2.4;
 }
 
-.works-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.work-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.work-card img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  display: block;
-}
-
-.work-content { padding: 24px; }
-
-.work-content h3 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 19px;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-
-.work-content p {
-  color: var(--sub);
-  font-size: 12px;
-}
-
-.work-link {
-  display: inline-block;
-  margin-top: 12px;
-  color: var(--green);
-  font-size: 12px;
-  border-bottom: 1px solid var(--green);
-}
-
-.service-grid {
+.features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
-.service-card {
+.feature {
   background: var(--paper);
-  border: 1px solid var(--line);
   padding: 30px 25px;
+  border: 1px solid var(--line);
 }
 
-.service-card .number {
+.feature-number {
   color: var(--green);
   font-family: 'Noto Serif JP', serif;
   font-size: 25px;
 }
 
-.service-card h3 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.service-card p {
-  color: var(--sub);
-  font-size: 12px;
-}
-
-.price-section {
-  background: var(--light);
-  max-width: none;
-}
-
-.price-inner {
-  max-width: 1040px;
-  margin: auto;
-}
-
-.price-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.price-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 30px;
-}
-
-.price-card h3 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 18px;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-
-.price {
-  color: var(--green);
-  font-family: 'Noto Serif JP', serif;
-  font-size: 27px;
+.feature h3 {
+  font-size: 17px;
   margin: 12px 0;
 }
 
-.price-card p {
+.feature p {
   color: var(--sub);
   font-size: 12px;
   margin: 0;
 }
 
-.price-note {
-  margin-top: 25px;
+.price-section {
+  background: var(--paper);
+}
+
+.price-main {
+  background: var(--light);
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.price-main h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.price-main .amount {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(34px, 6vw, 48px);
+  color: var(--green);
+  margin: 10px 0;
+}
+
+.price-main p {
   color: var(--sub);
   font-size: 12px;
+}
+
+.included {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 650px;
+  margin: 25px auto 0;
+  text-align: left;
+  font-size: 13px;
+}
+
+.included div::before {
+  content: "✓";
+  color: var(--green);
+  margin-right: 9px;
+}
+
+.option-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  margin: 55px 0 20px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.option {
+  border: 1px solid var(--line);
+  padding: 22px;
+  background: white;
+}
+
+.option h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.option .option-price {
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.option p {
+  color: var(--sub);
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.price-note {
+  color: var(--sub);
+  font-size: 11px;
+  margin-top: 25px;
   line-height: 2;
 }
 
-.flow-list {
+.flow {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 15px;
 }
 
 .flow-item {
-  padding: 25px 20px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  border-top: 2px solid var(--green);
+  padding-top: 18px;
 }
 
 .flow-item span {
   color: var(--green);
   font-size: 11px;
+  letter-spacing: .1em;
 }
 
 .flow-item h3 {
-  font-family: 'Noto Serif JP', serif;
   font-size: 16px;
-  font-weight: 500;
+  margin: 8px 0;
 }
 
 .flow-item p {
@@ -309,73 +307,90 @@ section {
   font-size: 12px;
 }
 
-.contact {
-  text-align: center;
-  background: var(--green);
-  color: white;
-  max-width: none;
-  padding: 85px 25px;
+.faq-section {
+  background: var(--paper);
 }
 
-.contact h2 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 30px;
-  font-weight: 500;
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 23px 0;
 }
 
-.contact p {
-  font-size: 13px;
-  color: rgba(255,255,255,.8);
+.faq-item h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
 }
 
-.contact-button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 13px 35px;
-  border: 1px solid white;
-  font-size: 12px;
-  transition: .25s;
-}
-
-.contact-button:hover {
-  background: white;
+.faq-item h3::before {
+  content: "Q. ";
   color: var(--green);
 }
 
+.faq-item p {
+  color: var(--sub);
+  font-size: 13px;
+  margin: 0;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--sub);
+  font-size: 13px;
+}
+
 footer {
-  padding: 28px;
+  border-top: 1px solid var(--line);
+  padding: 25px;
   text-align: center;
   color: var(--sub);
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: .1em;
 }
 
 @media (max-width: 700px) {
   .nav {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
+    padding: 14px 18px;
   }
 
   .nav-links {
-    gap: 15px;
-    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 10px;
   }
 
-  .hero { min-height: 480px; }
+  .hero {
+    padding: 80px 22px;
+  }
 
-  section { padding: 70px 20px; }
+  section {
+    padding: 65px 20px;
+  }
 
-  .works-grid,
-  .service-grid,
-  .price-grid {
+  .features {
     grid-template-columns: 1fr;
   }
 
-  .flow-list {
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .section-heading h2 { font-size: 25px; }
+  .included {
+    grid-template-columns: 1fr;
+  }
+
+  .price-main {
+    padding: 30px 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -384,11 +399,9 @@ footer {
 
 <header>
   <nav class="nav">
-    <a class="logo" href="#">WEB STUDIO</a>
+    <div class="logo">WEB STUDIO</div>
     <div class="nav-links">
       <a href="#about">ABOUT</a>
-      <a href="#works">WORKS</a>
-      <a href="#service">SERVICE</a>
       <a href="#price">PRICE</a>
       <a href="#flow">FLOW</a>
       <a href="#contact">CONTACT</a>
@@ -398,200 +411,210 @@ footer {
 
 <main>
 
-<div class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Website Design Proposal</div>
-    <h1>お店の魅力を、<br>伝わるかたちに。</h1>
-    <p>
-      お店やサービスの雰囲気に合わせた、<br>
-      見やすく使いやすいホームページをご提案します。
-    </p>
-    <a class="hero-button" href="#works">制作サンプルを見る</a>
-  </div>
-</div>
-
-<section id="about">
-  <div class="intro">
-    <div class="section-heading">
-      <span>ABOUT</span>
-      <h2>ホームページ制作のご提案</h2>
-    </div>
-    <p>
-      お店の魅力や大切にしている想いを、ホームページを通して
-      お客様に届けるお手伝いをします。<br>
-      スマートフォンでも見やすく、必要な情報が伝わりやすい
-      シンプルなデザインを大切にしています。
-    </p>
-  </div>
-</section>
-
-<section id="works">
-  <div class="section-heading">
-    <span>WORKS</span>
-    <h2>制作サンプル</h2>
-    <p>業種や雰囲気に合わせたデザイン例です。</p>
-  </div>
-
-  <div class="works-grid">
-    <article class="work-card">
-      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85" alt="カフェの店内">
-      <div class="work-content">
-        <h3>CAFE DESIGN</h3>
-        <p>カフェ・飲食店向けのホームページデザイン。</p>
-        <a class="work-link" href="index.html">サンプルを見る →</a>
-      </div>
-    </article>
-
-    <article class="work-card">
-      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="美容室の店内">
-      <div class="work-content">
-        <h3>SALON DESIGN</h3>
-        <p>美容室・サロン向けの落ち着いたデザイン。</p>
-        <a class="work-link" href="salon.html">サンプルを見る →</a>
-      </div>
-    </article>
-
-    <article class="work-card">
-      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="オフィス">
-      <div class="work-content">
-        <h3>COMPANY DESIGN</h3>
-        <p>会社・事業者向けのシンプルなデザイン。</p>
-        <a class="work-link" href="company.html">サンプルを見る →</a>
-      </div>
-    </article>
-
-    <article class="work-card">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="レストラン">
-      <div class="work-content">
-        <h3>NAIMA DESIGN</h3>
-        <p>飲食店向けの上品で落ち着いたデザイン。</p>
-        <a class="work-link" href="naima.html">サンプルを見る →</a>
-      </div>
-    </article>
-  </div>
-
-  <p style="text-align:center;margin-top:30px;font-size:12px;color:#77796f;">
-    その他の制作サンプルは
-    <a href="portfolio.html" style="color:#68745c;border-bottom:1px solid;">ポートフォリオ</a>
-    からご覧いただけます。
+<section class="hero">
+  <div class="eyebrow">WEB DESIGN & PRODUCTION</div>
+  <h1>お店の魅力を、<br>伝わるホームページに。</h1>
+  <p>
+    お店やサービスの魅力を分かりやすく伝えるホームページを制作します。
+    初めてのホームページ制作も、内容のご相談から丁寧に対応します。
   </p>
+  <div class="hero-line"></div>
+  <a href="#contact" class="button">お問い合わせ・ご相談</a>
 </section>
 
-<section id="service">
-  <div class="section-heading">
-    <span>SERVICE</span>
-    <h2>対応できること</h2>
-    <p>ホームページの制作から公開後の更新まで対応します。</p>
-  </div>
-
-  <div class="service-grid">
-    <div class="service-card">
-      <div class="number">01</div>
-      <h3>ホームページ制作</h3>
-      <p>お店や会社のイメージに合わせたホームページを制作します。</p>
+<section class="intro" id="about">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">ABOUT</div>
+      <h2>ホームページ制作について</h2>
     </div>
-
-    <div class="service-card">
-      <div class="number">02</div>
-      <h3>スマートフォン対応</h3>
-      <p>スマートフォンやパソコンなど、画面サイズに合わせて見やすく調整します。</p>
-    </div>
-
-    <div class="service-card">
-      <div class="number">03</div>
-      <h3>公開後の更新・修正</h3>
-      <p>営業時間やメニュー、写真など、公開後の情報変更にも対応します。</p>
-    </div>
+    <p class="intro-text">
+      お店の情報やサービス内容を、見やすく整理したホームページを制作します。
+      スマートフォンからも見やすいデザインを心がけ、
+      お客様に必要な情報が伝わるページを目指します。
+      ご希望やご予算に合わせて、制作内容をご提案します。
+    </p>
   </div>
 </section>
 
-<div class="price-section" id="price">
-  <div class="price-inner">
-    <section style="padding-bottom:35px;">
-      <div class="section-heading">
-        <span>PRICE</span>
-        <h2>料金の目安</h2>
-        <p>ご希望の内容に合わせて、事前にお見積もりします。</p>
+<section>
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">FEATURES</div>
+      <h2>制作で大切にしていること</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-number">01</div>
+        <h3>見やすいデザイン</h3>
+        <p>必要な情報を整理し、初めて訪れた方にも分かりやすいページを制作します。</p>
       </div>
 
-      <div class="price-grid">
-        <div class="price-card">
-          <h3>ホームページ制作</h3>
-          <div class="price">10,000円〜</div>
-          <p>ページ数や掲載内容、必要な機能によって変動します。</p>
-        </div>
-
-        <div class="price-card">
-          <h3>文章の軽微な修正</h3>
-          <div class="price">1,000円〜 / 回</div>
-          <p>営業時間や説明文など、既存ページの文章変更。</p>
-        </div>
-
-        <div class="price-card">
-          <h3>写真・メニューの差し替え</h3>
-          <div class="price">2,000円〜 / 回</div>
-          <p>写真やメニュー情報など、掲載内容の差し替え。</p>
-        </div>
-
-        <div class="price-card">
-          <h3>ページ追加・大きな変更</h3>
-          <div class="price">別途お見積もり</div>
-          <p>新しいページの追加やデザインの大幅な変更など。</p>
-        </div>
+      <div class="feature">
+        <div class="feature-number">02</div>
+        <h3>スマートフォン対応</h3>
+        <p>スマートフォンやパソコンなど、画面の大きさに合わせて表示を調整します。</p>
       </div>
 
-      <div class="price-note">
-        ※上記は料金の目安です。作業内容や分量によって正式な料金をご案内します。<br>
-        ※修正・更新作業は、内容を確認してから着手します。<br>
-        ※ドメイン・サーバーなどの利用料金が発生する場合は、制作費とは別になります。<br>
-        ※作業開始前に料金をご案内し、ご納得いただいてから進めます。
+      <div class="feature">
+        <div class="feature-number">03</div>
+        <h3>ご希望に合わせた制作</h3>
+        <p>お店の雰囲気や目的を伺い、必要な内容を相談しながら形にします。</p>
       </div>
-    </section>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="price-section" id="price">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">PRICE</div>
+      <h2>制作料金</h2>
+      <p>基本制作をベースに、必要なページや機能を追加できます。</p>
+    </div>
+
+    <div class="price-main">
+      <h3>基本ホームページ制作</h3>
+      <div class="amount">15,000円〜</div>
+      <p>1ページのホームページ制作</p>
+
+      <div class="included">
+        <div>トップページ制作</div>
+        <div>スマートフォン対応</div>
+        <div>店舗・サービス情報の掲載</div>
+        <div>写真の基本掲載</div>
+        <div>基本的なデザイン調整</div>
+        <div>公開までのサポート</div>
+      </div>
+    </div>
+
+    <h3 class="option-title">追加オプション</h3>
+
+    <div class="option-grid">
+      <div class="option">
+        <h3>ページ追加</h3>
+        <div class="option-price">5,000円〜 / 1ページ</div>
+        <p>メニュー、アクセス、会社概要などのページを追加します。</p>
+      </div>
+
+      <div class="option">
+        <h3>お問い合わせフォーム</h3>
+        <div class="option-price">5,000円〜</div>
+        <p>外部サービスなどを利用したお問い合わせ機能の導入。内容によりお見積もりします。</p>
+      </div>
+
+      <div class="option">
+        <h3>Googleマップ設置</h3>
+        <div class="option-price">1,000円〜</div>
+        <p>店舗の場所が分かりやすいようにマップを設置します。</p>
+      </div>
+
+      <div class="option">
+        <h3>SNSリンク設置</h3>
+        <div class="option-price">1,000円〜</div>
+        <p>InstagramなどのSNSへのリンクを設置します。</p>
+      </div>
+
+      <div class="option">
+        <h3>写真・画像の追加</h3>
+        <div class="option-price">1,000円〜</div>
+        <p>ご提供いただいた写真や画像を追加・配置します。</p>
+      </div>
+
+      <div class="option">
+        <h3>メニュー・料金表の追加</h3>
+        <div class="option-price">2,000円〜</div>
+        <p>商品やサービスのメニュー、料金表を見やすく掲載します。</p>
+      </div>
+    </div>
+
+    <div class="price-note">
+      ※料金は税込の目安です。<br>
+      ※基本制作には1ページ分の制作が含まれます。<br>
+      ※ページ内の見出しやセクションは、別ページとして数えません。<br>
+      ※追加料金は、ご希望の内容や作業量に応じて事前にお見積もりします。<br>
+      ※外部サービス・ドメイン・サーバーなどの利用料金が発生する場合は別途となります。<br>
+      ※正式な料金をご確認いただき、ご納得いただいてから制作を開始します。
+    </div>
+  </div>
+</section>
 
 <section id="flow">
-  <div class="section-heading">
-    <span>FLOW</span>
-    <h2>制作の流れ</h2>
-    <p>ご相談から公開まで、順番に進めていきます。</p>
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">FLOW</div>
+      <h2>制作の流れ</h2>
+      <p>ご相談から公開まで、順番に進めていきます。</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-item">
+        <span>STEP 01</span>
+        <h3>お問い合わせ</h3>
+        <p>作りたいホームページについて、お気軽にご相談ください。</p>
+      </div>
+
+      <div class="flow-item">
+        <span>STEP 02</span>
+        <h3>内容・お見積もり</h3>
+        <p>必要なページや機能を確認し、料金をご案内します。</p>
+      </div>
+
+      <div class="flow-item">
+        <span>STEP 03</span>
+        <h3>制作・確認</h3>
+        <p>制作したページをご確認いただき、必要な修正を行います。</p>
+      </div>
+
+      <div class="flow-item">
+        <span>STEP 04</span>
+        <h3>公開</h3>
+        <p>最終確認後、ホームページを公開します。</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <div class="flow-list">
-    <div class="flow-item">
-      <span>STEP 01</span>
-      <h3>お問い合わせ</h3>
-      <p>ご希望やお困りごとをお聞かせください。</p>
+<section class="faq-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">FAQ</div>
+      <h2>よくあるご質問</h2>
     </div>
 
-    <div class="flow-item">
-      <span>STEP 02</span>
-      <h3>お見積もり</h3>
-      <p>内容を確認し、制作内容と料金をご案内します。</p>
+    <div class="faq-item">
+      <h3>ホームページ制作を初めて依頼するのですが、大丈夫ですか？</h3>
+      <p>もちろんです。ご希望を伺いながら、内容や進め方をご説明します。</p>
     </div>
 
-    <div class="flow-item">
-      <span>STEP 03</span>
-      <h3>制作・確認</h3>
-      <p>制作したページをご確認いただき、必要に応じて調整します。</p>
+    <div class="faq-item">
+      <h3>写真や文章が用意できていなくても大丈夫ですか？</h3>
+      <p>まずはご相談ください。必要な素材や掲載内容について一緒に確認します。</p>
     </div>
 
-    <div class="flow-item">
-      <span>STEP 04</span>
-      <h3>公開</h3>
-      <p>最終確認後、ホームページを公開します。</p>
+    <div class="faq-item">
+      <h3>制作後に内容を変更できますか？</h3>
+      <p>可能です。変更内容を確認し、必要に応じて料金をご案内します。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>見積もりだけでも相談できますか？</h3>
+      <p>可能です。ご希望の内容を伺い、制作内容と料金の目安をご案内します。</p>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="eyebrow">CONTACT</div>
-  <h2>まずはお気軽にご相談ください。</h2>
-  <p>
-    ホームページ制作や更新について、<br>
-    ご希望をお聞かせください。
-  </p>
-  <a class="contact-button" href="portfolio.html">お問い合わせ・制作サンプル</a>
+  <div class="section-inner">
+    <div class="eyebrow">CONTACT</div>
+    <h2>まずはお気軽にご相談ください。</h2>
+    <p>
+      ホームページ制作についてのご質問やお見積もりなど、<br>
+      お気軽にお問い合わせください。
+    </p>
+    <p>InstagramのDMからご相談いただけます。</p>
+  </div>
 </section>
 
 </main>
